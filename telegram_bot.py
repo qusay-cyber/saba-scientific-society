@@ -8,7 +8,7 @@ django.setup()
 
 from accounts.models import User
 
-BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '8711701121:AAGDl_-JeDQh0DWjvLX861EgI3KCn6WuOvc')
+BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '')
 API_URL = f'https://api.telegram.org/bot{BOT_TOKEN}'
 
 def send_msg(chat_id, text):

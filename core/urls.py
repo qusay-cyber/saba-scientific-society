@@ -27,7 +27,7 @@ router.register(r'leadership', LeadershipMemberViewSet, basename='leadership')
 router.register(r'achievements', AchievementViewSet, basename='achievements')
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('saba-sec-portal-99/', admin.site.urls),
     path('api/auth/register/', StudentRegisterView.as_view(), name='student-register'),
     path('api/auth/login/', UniversityTokenView.as_view(), name='token-obtain'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
