@@ -1,0 +1,213 @@
+﻿from django.db import transaction
+from django.shortcuts import get_object_or_404
+from rest_framework import viewsets, status, generics, serializers, permissions
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.response import Response
+
+from .models import Course, Enrollment, Certificate, Announcement, AuditLog, Achievement
+from .serializers import (
+    CourseSerializer, EnrollmentSerializer, CertificateVerifySerializer,
+    AnnouncementSerializer, RegisterStudentSerializer, UserProfileSerializer
+)
+from .permissions import IsCommitteeOrReadOnly, IsCommitteeAdmin
+from .services.certificates import generate_certificate_assets
+from .services.telegram_service import (
+    send_telegram_message,
+    send_telegram_document,
+    broadcast_announcement_to_channel
+)
+from .notifications import notify_enrollment_approved, notify_certificate_issued
+
+
+def log_audit(request, action_text, target_text):
+    ip = request.META.get('REMOTE_ADDR')
+    AuditLog.objects.create(
+        actor=request.user if request.user.is_authenticated else None,
+        action=action_text,
+        target=target_text,
+        ip_address=ip
+    )
+
+
+class StudentRegisterView(generics.CreateAPIView):
+    serializer_class = RegisterStudentSerializer
+    permission_classes = [AllowAny]
+
+
+class MeProfileView(generics.RetrieveUpdateAPIView):
+    serializer_class = UserProfileSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user
+
+    @action(detail=False, methods=['post'])
+    def telegram_token(self, request):
+        token = request.user.generate_telegram_token()
+        return Response({'link_token': token})
+
+
+class CourseViewSet(viewsets.ModelViewSet):
+    queryset = Course.objects.all().order_by('-created_at')
+    serializer_class = CourseSerializer
+    permission_classes = [IsCommitteeOrReadOnly]
+
+    def perform_create(self, serializer):
+        course = serializer.save(created_by=self.request.user)
+        log_audit(self.request, 'إنشاء دورة جديدة', course.title)
+
+    @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated])
+    def enroll(self, request, pk=None):
+        with transaction.atomic():
+            course = Course.objects.select_for_update().get(pk=pk)
+
+            if course.status != Course.Status.OPEN:
+                return Response({'detail': 'التسجيل مغلق لهذه الدورة.'}, status=status.HTTP_400_BAD_REQUEST)
+
+            if course.members_only and not request.user.is_member_approved:
+                return Response({'detail': 'هذه الدورة مخصصة لأعضاء الجمعية المعتمدين فقط.'}, status=status.HTTP_403_FORBIDDEN)
+
+            if course.remaining_seats <= 0:
+                return Response({'detail': 'عذراً، اكتملت المقاعد المتاحة.'}, status=status.HTTP_400_BAD_REQUEST)
+
+            if Enrollment.objects.filter(student=request.user, course=course).exists():
+                return Response({'detail': 'أنت مسجل مسبقاً في هذه الدورة.'}, status=status.HTTP_400_BAD_REQUEST)
+
+            # تحديث بيانات الطالب الرسمية من استمارة التسجيل في الدورة
+            full_name = (request.data.get('full_name') or '').strip()
+            phone = (request.data.get('phone') or '').strip()
+            department = (request.data.get('department') or '').strip()
+            academic_level = request.data.get('academic_level')
+
+            if not full_name or not phone or not department or not academic_level:
+                return Response(
+                    {'detail': 'يرجى استكمال جميع بيانات الاستمارة (الاسم الرباعي، التخصص، المستوى، ورقم الواتساب).'},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+
+            student = request.user
+            student.full_name = full_name
+            student.phone = phone
+            student.department = department
+            student.academic_level = int(academic_level)
+            student.save(update_fields=['full_name', 'phone', 'department', 'academic_level'])
+
+            enrollment = Enrollment.objects.create(
+                student=student,
+                course=course,
+                status=Enrollment.Status.PENDING
+            )
+            return Response(EnrollmentSerializer(enrollment).data, status=status.HTTP_201_CREATED)
+
+
+class EnrollmentViewSet(viewsets.ModelViewSet):
+    serializer_class = EnrollmentSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_committee:
+            return Enrollment.objects.select_related('student', 'course').all()
+        return Enrollment.objects.select_related('course').filter(student=user)
+
+    @action(detail=True, methods=['post'], permission_classes=[IsCommitteeAdmin])
+    def review(self, request, pk=None):
+        with transaction.atomic():
+            enrollment = Enrollment.objects.select_for_update().get(pk=pk)
+            decision = request.data.get('status')
+            reason = request.data.get('rejection_reason', '')
+
+            if decision not in [Enrollment.Status.APPROVED, Enrollment.Status.REJECTED]:
+                return Response({'detail': 'قرار غير صالح'}, status=status.HTTP_400_BAD_REQUEST)
+
+            if decision == Enrollment.Status.APPROVED and enrollment.course.remaining_seats <= 0:
+                return Response({'detail': 'لا توجد مقاعد شاغرة لاعتماد هذا الطلب.'}, status=status.HTTP_400_BAD_REQUEST)
+
+            enrollment.status = decision
+            enrollment.rejection_reason = reason
+            enrollment.reviewed_by = request.user
+            enrollment.save()
+
+            if decision == Enrollment.Status.APPROVED:
+                notify_enrollment_approved(enrollment)
+
+            if enrollment.student.telegram_chat_id:
+                if decision == Enrollment.Status.APPROVED:
+                    msg = f"✅ تم قبول تسجيلك في دورة: <b>{enrollment.course.title}</b>"
+                else:
+                    msg = f"❌ نعتذر، لم يتم قبول طلبك في دورة: <b>{enrollment.course.title}</b>\nالسبب: {reason}"
+                send_telegram_message(enrollment.student.telegram_chat_id, msg)
+
+            log_audit(request, f'مراجعة طلب تسجيل ({decision})', f"{enrollment.student.university_id} - {enrollment.course.title}")
+            return Response(EnrollmentSerializer(enrollment).data)
+
+    @action(detail=True, methods=['post'], permission_classes=[IsCommitteeAdmin])
+    def mark_completed(self, request, pk=None):
+        enrollment = get_object_or_404(Enrollment, pk=pk)
+        if enrollment.status != Enrollment.Status.APPROVED:
+            return Response({'detail': 'يجب أن يكون الطالب مقبولاً في الدورة أولاً.'}, status=status.HTTP_400_BAD_REQUEST)
+        enrollment.attended = True
+        enrollment.save(update_fields=['attended'])
+        return Response(EnrollmentSerializer(enrollment).data)
+
+    @action(detail=True, methods=['post'], permission_classes=[IsCommitteeAdmin])
+    def issue_certificate(self, request, pk=None):
+        enrollment = get_object_or_404(Enrollment, pk=pk)
+        if not enrollment.attended:
+            return Response({'detail': 'لا يمكن إصدار الشهادة قبل اعتماد إتمام الطالب للدورة أولاً.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        cert, created = Certificate.objects.get_or_create(enrollment=enrollment)
+        generate_certificate_assets(cert)
+        notify_certificate_issued(cert)
+
+        if enrollment.student.telegram_chat_id and cert.pdf_file:
+            send_telegram_document(
+                enrollment.student.telegram_chat_id,
+                cert.pdf_file.path,
+                f"🎓 تهانينا {enrollment.student.full_name}!\nتم إصدار شهادتك في دورة: <b>{enrollment.course.title}</b>\nالرقم التسلسلي: <code>{cert.serial_number}</code>"
+            )
+
+        log_audit(request, 'إصدار شهادة إلكترونية', f"{cert.serial_number} -> {enrollment.student.full_name}")
+        return Response({
+            'message': 'تم اعتماد الحضور وإصدار الشهادة بنجاح',
+            'serial_number': cert.serial_number,
+            'pdf_url': request.build_absolute_uri(cert.pdf_file.url) if cert.pdf_file else None
+        })
+
+
+class PublicCertificateVerifyView(generics.RetrieveAPIView):
+    queryset = Certificate.objects.select_related('enrollment__student', 'enrollment__course').all()
+    serializer_class = CertificateVerifySerializer
+    permission_classes = [AllowAny]
+    lookup_field = 'serial_number'
+
+
+class AnnouncementViewSet(viewsets.ModelViewSet):
+    queryset = Announcement.objects.all()
+    serializer_class = AnnouncementSerializer
+    permission_classes = [IsCommitteeOrReadOnly]
+
+    def perform_create(self, serializer):
+        announcement = serializer.save(author=self.request.user)
+        if broadcast_announcement_to_channel(announcement):
+            announcement.sent_to_telegram = True
+            announcement.save(update_fields=['sent_to_telegram'])
+
+
+class AchievementSerializer(serializers.ModelSerializer):
+    category_display = serializers.CharField(source='get_category_display', read_only=True)
+
+    class Meta:
+        model = Achievement
+        fields = '__all__'
+
+
+class AchievementViewSet(viewsets.ModelViewSet):
+    queryset = Achievement.objects.all()
+    serializer_class = AchievementSerializer
+
+    def get_permissions(self):
+        if self.action in ['list', 'retrieve']:
+            return [permissions.AllowAny()]
+        return [permissions.IsAdminUser()]
