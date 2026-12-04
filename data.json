@@ -1,0 +1,981 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$PNRbqL0hOqsJgne6I53DAH$2utvHmNA9SEgtiCQlm5zTwXnA4Rpr0r9Ipn3/L+TdPk=",
+    "last_login": null,
+    "is_superuser": true,
+    "university_id": "25240158",
+    "email": "qsyalsymy4@usr.edu.ye",
+    "full_name": "Qusay Yhayh Ali AL osaimi",
+    "phone": "774859462",
+    "department": "cyber",
+    "academic_level": 1,
+    "role": "super_admin",
+    "is_member_approved": true,
+    "telegram_chat_id": null,
+    "telegram_link_token": "74a392994e8746e7",
+    "is_active": true,
+    "is_staff": true,
+    "created_at": "2026-11-18T00:50:55.630Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$HTzdBpc0PcAcqiNtaMlHtY$UM5cCiyZOGVtGD5noJNgozzZ8GRyeRfahbRw4exj0Wk=",
+    "last_login": null,
+    "is_superuser": false,
+    "university_id": "1158796",
+    "email": "qusayalosaimi@gmail.com",
+    "full_name": "محمد علي البحيري",
+    "phone": "",
+    "department": "cyber",
+    "academic_level": 3,
+    "role": "student",
+    "is_member_approved": false,
+    "telegram_chat_id": "6825204816",
+    "telegram_link_token": null,
+    "is_active": true,
+    "is_staff": false,
+    "created_at": "2026-11-21T22:18:36.710Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$3Q0gPRa8zXrtOYuAHQTmLH$SPZZoJxzYTisaNWqRVxASm3wsg3WRiNiXeRgpzKYT34=",
+    "last_login": null,
+    "is_superuser": false,
+    "university_id": "25240159",
+    "email": "alosaimi469@gmail.com",
+    "full_name": "هاني العصيمي",
+    "phone": "782408495",
+    "department": "cs",
+    "academic_level": 3,
+    "role": "student",
+    "is_member_approved": false,
+    "telegram_chat_id": null,
+    "telegram_link_token": null,
+    "is_active": true,
+    "is_staff": false,
+    "created_at": "2026-12-02T02:10:48.216Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 1,
+  "fields": {
+    "full_name": "د. رمزي الجابري",
+    "role_title": "رائد الشباب بالكلية",
+    "level": "supreme",
+    "department": "all",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 2,
+  "fields": {
+    "full_name": "نصر الدين السعيدي",
+    "role_title": "رئيس الجمعية العلمية بالكلية",
+    "level": "supreme",
+    "department": "all",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 3,
+  "fields": {
+    "full_name": "محمد البحيري",
+    "role_title": "نائب رئيس الجمعية العلمية",
+    "level": "supreme",
+    "department": "all",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 4,
+  "fields": {
+    "full_name": "محمد أمين المليكي",
+    "role_title": "المسؤول العلمي",
+    "level": "supreme",
+    "department": "all",
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 5,
+  "fields": {
+    "full_name": "قصي العصيمي",
+    "role_title": "المسؤول الإعلامي",
+    "level": "supreme",
+    "department": "all",
+    "display_order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 6,
+  "fields": {
+    "full_name": "يونس أمين",
+    "role_title": "المسؤول المالي",
+    "level": "supreme",
+    "department": "all",
+    "display_order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 7,
+  "fields": {
+    "full_name": "سليم",
+    "role_title": "المسؤول الاجتماعي",
+    "level": "supreme",
+    "department": "all",
+    "display_order": 7,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 8,
+  "fields": {
+    "full_name": "محمد قاسم",
+    "role_title": "مسؤول الأنشطة الثقافية والرياضية",
+    "level": "supreme",
+    "department": "all",
+    "display_order": 8,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 9,
+  "fields": {
+    "full_name": "قصي العصيمي",
+    "role_title": "رئيس الجمعية العلمية بالقسم",
+    "level": "department",
+    "department": "cyber",
+    "display_order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 10,
+  "fields": {
+    "full_name": "محمد العفيري",
+    "role_title": "المسؤول العلمي",
+    "level": "department",
+    "department": "cyber",
+    "display_order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 11,
+  "fields": {
+    "full_name": "السقاف الخضر",
+    "role_title": "المسؤول الثقافي والرياضي والإعلامي",
+    "level": "department",
+    "department": "cyber",
+    "display_order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 12,
+  "fields": {
+    "full_name": "محمود أبكر",
+    "role_title": "المسؤول المالي",
+    "level": "department",
+    "department": "cyber",
+    "display_order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 13,
+  "fields": {
+    "full_name": "يوسف القطريفي",
+    "role_title": "المسؤول الاجتماعي",
+    "level": "department",
+    "department": "cyber",
+    "display_order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "accounts.leadershipmember",
+  "pk": 14,
+  "fields": {
+    "full_name": "نسيبة سرحان",
+    "role_title": "مسؤولة شؤون الطالبات",
+    "level": "department",
+    "department": "cyber",
+    "display_order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "academy.course",
+  "pk": 1,
+  "fields": {
+    "title": "اساسيات التشفير",
+    "description": "نحو التفوق والحماية  وتشفير البياناتت",
+    "instructor": "محمد  حميد علي البحيري",
+    "location": "القاعة الكبرى",
+    "prerequisites": "",
+    "start_date": "2026-12-08T06:00:00Z",
+    "end_date": "2026-12-21T22:24:00Z",
+    "max_seats": 25,
+    "requires_approval": true,
+    "members_only": false,
+    "status": "open",
+    "cover_image": "",
+    "created_by": [
+      "25240158"
+    ],
+    "created_at": "2026-11-21T22:33:34.027Z"
+  }
+},
+{
+  "model": "academy.course",
+  "pk": 2,
+  "fields": {
+    "title": "اساسيات الامن السبراني",
+    "description": "نحو التوعية الرقمية",
+    "instructor": "عدي العصيمي",
+    "location": "القاعة 5",
+    "prerequisites": "",
+    "start_date": "2026-12-10T06:00:00Z",
+    "end_date": "2026-12-27T23:33:00Z",
+    "max_seats": 50,
+    "requires_approval": true,
+    "members_only": false,
+    "status": "open",
+    "cover_image": "",
+    "created_by": [
+      "25240158"
+    ],
+    "created_at": "2026-11-21T23:33:11.947Z"
+  }
+},
+{
+  "model": "academy.course",
+  "pk": 3,
+  "fields": {
+    "title": "اساسيات الشبكة",
+    "description": "من الاساسيات الى  التحكم بالبيانات",
+    "instructor": "علي العصيمي",
+    "location": "القاعة الكبرى - كلية تكنولوجيا المعلومات",
+    "prerequisites": "",
+    "start_date": "2026-12-01T06:00:00Z",
+    "end_date": "2026-12-05T10:00:00Z",
+    "max_seats": 50,
+    "requires_approval": true,
+    "members_only": false,
+    "status": "open",
+    "cover_image": "",
+    "created_by": [
+      "25240158"
+    ],
+    "created_at": "2026-12-02T02:00:25.821Z"
+  }
+},
+{
+  "model": "academy.enrollment",
+  "pk": 1,
+  "fields": {
+    "student": [
+      "1158796"
+    ],
+    "course": 1,
+    "status": "approved",
+    "rejection_reason": "",
+    "attended": true,
+    "registered_at": "2026-11-21T22:34:37.047Z",
+    "reviewed_by": [
+      "25240158"
+    ]
+  }
+},
+{
+  "model": "academy.enrollment",
+  "pk": 2,
+  "fields": {
+    "student": [
+      "25240158"
+    ],
+    "course": 2,
+    "status": "approved",
+    "rejection_reason": "",
+    "attended": true,
+    "registered_at": "2026-11-21T23:33:59.549Z",
+    "reviewed_by": [
+      "25240158"
+    ]
+  }
+},
+{
+  "model": "academy.enrollment",
+  "pk": 3,
+  "fields": {
+    "student": [
+      "25240158"
+    ],
+    "course": 3,
+    "status": "approved",
+    "rejection_reason": "",
+    "attended": true,
+    "registered_at": "2026-12-02T02:00:47.629Z",
+    "reviewed_by": [
+      "25240158"
+    ]
+  }
+},
+{
+  "model": "academy.enrollment",
+  "pk": 4,
+  "fields": {
+    "student": [
+      "25240159"
+    ],
+    "course": 3,
+    "status": "approved",
+    "rejection_reason": "",
+    "attended": true,
+    "registered_at": "2026-12-02T02:11:42.316Z",
+    "reviewed_by": [
+      "25240158"
+    ]
+  }
+},
+{
+  "model": "academy.enrollment",
+  "pk": 5,
+  "fields": {
+    "student": [
+      "25240159"
+    ],
+    "course": 2,
+    "status": "approved",
+    "rejection_reason": "",
+    "attended": true,
+    "registered_at": "2026-12-02T02:50:47.533Z",
+    "reviewed_by": [
+      "25240158"
+    ]
+  }
+},
+{
+  "model": "academy.enrollment",
+  "pk": 6,
+  "fields": {
+    "student": [
+      "25240158"
+    ],
+    "course": 1,
+    "status": "approved",
+    "rejection_reason": "",
+    "attended": true,
+    "registered_at": "2026-12-02T23:10:01.988Z",
+    "reviewed_by": [
+      "25240158"
+    ]
+  }
+},
+{
+  "model": "academy.certificate",
+  "pk": 1,
+  "fields": {
+    "serial_number": "SABA-IT-2026-02EF93",
+    "enrollment": 1,
+    "pdf_file": "certificates/pdfs/SABA-IT-2026-02EF93_Bk0VL6u.pdf",
+    "qr_image": "certificates/qrs/SABA-IT-2026-02EF93_9BOJD9s.png",
+    "issued_at": "2026-11-21T22:46:51.759Z",
+    "is_valid": true
+  }
+},
+{
+  "model": "academy.certificate",
+  "pk": 2,
+  "fields": {
+    "serial_number": "SABA-IT-2026-9AB332",
+    "enrollment": 2,
+    "pdf_file": "certificates/pdfs/SABA-IT-2026-9AB332_vfOrpFH.pdf",
+    "qr_image": "certificates/qrs/SABA-IT-2026-9AB332_nVff9R5.png",
+    "issued_at": "2026-11-21T23:34:38.067Z",
+    "is_valid": true
+  }
+},
+{
+  "model": "academy.certificate",
+  "pk": 3,
+  "fields": {
+    "serial_number": "SABA-IT-2026-77BDAC",
+    "enrollment": 5,
+    "pdf_file": "certificates/pdfs/SABA-IT-2026-77BDAC_MawxWZS.pdf",
+    "qr_image": "certificates/qrs/SABA-IT-2026-77BDAC_sr7I8aP.png",
+    "issued_at": "2026-12-02T02:56:15.814Z",
+    "is_valid": true
+  }
+},
+{
+  "model": "academy.certificate",
+  "pk": 4,
+  "fields": {
+    "serial_number": "SABA-IT-2026-CA933A",
+    "enrollment": 3,
+    "pdf_file": "certificates/pdfs/SABA-IT-2026-CA933A_VeHPxki.pdf",
+    "qr_image": "certificates/qrs/SABA-IT-2026-CA933A_pI7nUBs.png",
+    "issued_at": "2026-12-02T02:56:47.250Z",
+    "is_valid": true
+  }
+},
+{
+  "model": "academy.certificate",
+  "pk": 5,
+  "fields": {
+    "serial_number": "SABA-IT-2026-F5F97E",
+    "enrollment": 4,
+    "pdf_file": "certificates/pdfs/SABA-IT-2026-F5F97E_yATZ2x1.pdf",
+    "qr_image": "certificates/qrs/SABA-IT-2026-F5F97E_VdmmV0f.png",
+    "issued_at": "2026-12-02T02:58:28.749Z",
+    "is_valid": true
+  }
+},
+{
+  "model": "academy.certificate",
+  "pk": 6,
+  "fields": {
+    "serial_number": "SABA-IT-2026-0E8657",
+    "enrollment": 6,
+    "pdf_file": "certificates/pdfs/SABA-IT-2026-0E8657_0QaB6nM.pdf",
+    "qr_image": "certificates/qrs/SABA-IT-2026-0E8657_0ROmlEg.png",
+    "issued_at": "2026-12-02T23:10:29.811Z",
+    "is_valid": true
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 1,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "إنشاء دورة جديدة",
+    "target": "اساسيات التشفير",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-11-21T22:33:34.061Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 2,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "ظ…ط±ط§ط¬ط¹ط© ط·ظ„ط¨ طھط³ط¬ظٹظ„ (approved)",
+    "target": "1158796 - اساسيات التشفير",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-11-21T22:46:40.506Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 3,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "ط¥طµط¯ط§ط± ط´ظ‡ط§ط¯ط© ط¥ظ„ظƒطھط±ظˆظ†ظٹط©",
+    "target": "SABA-IT-2026-02EF93 -> محمد علي البحيري",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-11-21T22:50:54.772Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 4,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "ط¥ظ†ط´ط§ط، ط¯ظˆط±ط© ط¬ط¯ظٹط¯ط©",
+    "target": "اساسيات الامن السبراني",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-11-21T23:33:11.982Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 5,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "ظ…ط±ط§ط¬ط¹ط© ط·ظ„ط¨ طھط³ط¬ظٹظ„ (approved)",
+    "target": "25240158 - اساسيات الامن السبراني",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-11-21T23:34:24.178Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 6,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "ط¥طµط¯ط§ط± ط´ظ‡ط§ط¯ط© ط¥ظ„ظƒطھط±ظˆظ†ظٹط©",
+    "target": "SABA-IT-2026-9AB332 -> Qusay Yhayh Ali AL osaimi",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-11-21T23:34:38.191Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 7,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "إنشاء دورة جديدة",
+    "target": "اساسيات الشبكة",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T02:00:25.960Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 8,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "مراجعة طلب تسجيل (approved)",
+    "target": "25240159 - اساسيات الشبكة",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T02:56:01.107Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 9,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "مراجعة طلب تسجيل (approved)",
+    "target": "25240159 - اساسيات الامن السبراني",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T02:56:12.743Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 10,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "إصدار شهادة إلكترونية",
+    "target": "SABA-IT-2026-77BDAC -> هاني العصيمي",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T02:56:15.991Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 11,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "مراجعة طلب تسجيل (approved)",
+    "target": "25240158 - اساسيات الشبكة",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T02:56:45.136Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 12,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "إصدار شهادة إلكترونية",
+    "target": "SABA-IT-2026-CA933A -> Qusay Yhayh Ali AL osaimi",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T02:56:47.356Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 13,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "مراجعة طلب تسجيل (approved)",
+    "target": "25240159 - اساسيات الشبكة",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T02:58:14.777Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 14,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "إصدار شهادة إلكترونية",
+    "target": "SABA-IT-2026-F5F97E -> هاني العصيمي",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T02:58:28.868Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 15,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "مراجعة طلب تسجيل (approved)",
+    "target": "25240158 - اساسيات التشفير",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T23:10:17.702Z"
+  }
+},
+{
+  "model": "academy.auditlog",
+  "pk": 16,
+  "fields": {
+    "actor": [
+      "25240158"
+    ],
+    "action": "إصدار شهادة إلكترونية",
+    "target": "SABA-IT-2026-0E8657 -> Qusay Yhayh Ali AL osaimi",
+    "ip_address": "127.0.0.1",
+    "timestamp": "2026-12-02T23:10:32.360Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 1,
+  "fields": {
+    "title": "البرنامج التدريبي المكثف في صيانة الحاسوب والأنظمة (+CompTIA A) — النسختان الأولى والثانية",
+    "category": "courses",
+    "year": "2024",
+    "target_audience": "طلاب قسم الأمن السيبراني",
+    "trainer_or_badge": "المدرب: م. مصطفى الزكري",
+    "description": "تنفيذ نسختين تدريبيتين متكاملتين شملتا تشخيص أعطال العتاد (Hardware)، تهيئة أنظمة التشغيل، إدارة الشبكات المحلية، وتأمين محطات العمل وتطبيقات الصيانة العملية.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:38.838Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 2,
+  "fields": {
+    "title": "دورة أساسيات الأمن السيبراني وحماية الأنظمة",
+    "category": "courses",
+    "year": "2024",
+    "target_audience": "طلاب قسم الأمن السيبراني",
+    "trainer_or_badge": "المدرب: م. مصطفى الزكري",
+    "description": "مدخل عملي شامل لمفاهيم أمن المعلومات، تحليل الثغرات، حماية الشبكات، وأساسيات الدفاع السيبراني وبناء البيئة الآمنة.",
+    "display_order": 2,
+    "created_at": "2026-12-02T00:21:38.878Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 3,
+  "fields": {
+    "title": "الحزمة التطبيقية الشاملة: إدارة الخوادم (Windows Server)، أنظمة المراقبة (CCTV)، وقواعد البيانات",
+    "category": "courses",
+    "year": "2024",
+    "target_audience": "جميع أقسام الكلية",
+    "trainer_or_badge": "تدريب عملي تطبيقي",
+    "description": "دورة تقنية متعددة المحاور لتأهيل الطلاب في إدارة السيرفرات والصلاحيات، تركيب وبرمجة شبكات كاميرات المراقبة الأمنية، وتصميم وإدارة قواعد البيانات.",
+    "display_order": 3,
+    "created_at": "2026-12-02T00:21:38.910Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 4,
+  "fields": {
+    "title": "مسار إتقان اللغة الإنجليزية التقنية والأكاديمية (المرحلة الأولى)",
+    "category": "courses",
+    "year": "2024",
+    "target_audience": "جميع طلاب الكلية",
+    "trainer_or_badge": "بالتعاون مع مركز اللغات والترجمة",
+    "description": "مسار تدريبي نوعي لرفع كفاءة طلاب الكلية في المصطلحات التقنية، المحادثة، والقراءة الأكاديمية بالشراكة مع مركز اللغات والترجمة بالجامعة.",
+    "display_order": 4,
+    "created_at": "2026-12-02T00:21:38.944Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 5,
+  "fields": {
+    "title": "سلسلة محاضرات التقوية الأكاديمية للمقررات التخصصية (2024)",
+    "category": "courses",
+    "year": "2024",
+    "target_audience": "المستويات الدراسية الأولى والمتوسطة",
+    "trainer_or_badge": "نخبة من متفوقي الجمعية العلمية",
+    "description": "جلسات تقوية ومراجعة مكثفة قبيل الاختبارات شملت مقررات: التفاضل والتكامل، الفيزياء العامة، هياكل البيانات (Data Structures)، والهياكل المتقطعة (Discrete Structures).",
+    "display_order": 5,
+    "created_at": "2026-12-02T00:21:38.968Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 6,
+  "fields": {
+    "title": "حملة التضامن الطلابي وإغاثة أهلنا في غزة",
+    "category": "activities",
+    "year": "2024",
+    "target_audience": "طلاب ومنتسبو كلية تكنولوجيا المعلومات",
+    "trainer_or_badge": "مبادرة إنسانية مجتمعية",
+    "description": "تنظيم وإدارة حملة تبرعات طلابية واسعة على مستوى الكلية لدعم وإسناد إخواننا في قطاع غزة، تجسيداً للدور الوطني والإنساني لطلاب الجامعة.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:39.001Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 7,
+  "fields": {
+    "title": "البطولة الرياضية الكبرى على مستوى كليات الجامعة (2024)",
+    "category": "sports",
+    "year": "2024",
+    "target_audience": "منتخب كلية تكنولوجيا المعلومات وعلوم الحاسوب",
+    "trainer_or_badge": "🏆 المركز الأول — بطل الجامعة",
+    "description": "تنظيم والمشاركة في الدوري الرياضي التنافسي بين كليات جامعة إقليم سبأ، وتُوج فريق كليتنا بكأس البطولة والمركز الأول عن جدارة واستحقاق.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:39.032Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 8,
+  "fields": {
+    "title": "المسار البرمجي المتكامل: من أساسيات (++C) إلى هياكل البيانات (Data Structures)",
+    "category": "courses",
+    "year": "2025",
+    "target_audience": "جميع أقسام الكلية",
+    "trainer_or_badge": "مسار تأسيسي متكامل",
+    "description": "تدريب عملي مكثف لبناء المنطق البرمجي لدى الطلاب بدءاً من أساسيات لغة ++C، مروراً بالبرمجة الكائنية، وصولاً إلى تصميم وتنفيذ هياكل البيانات والخوارزميات.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:39.065Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 9,
+  "fields": {
+    "title": "مسار تطوير وتصميم مواقع الويب (Front-End Web Development)",
+    "category": "courses",
+    "year": "2025",
+    "target_audience": "جميع أقسام الكلية",
+    "trainer_or_badge": "مسار تطبيقي (HTML - CSS - JS)",
+    "description": "تأهيل الطلاب لبناء واجهات الويب التفاعلية الحديثة خطوة بخطوة بدءاً من هيكلة الصفحات بـ HTML والتنسيق الاحترافي بـ CSS وحتى البرمجة التفاعلية بـ JavaScript.",
+    "display_order": 2,
+    "created_at": "2026-12-02T00:21:39.095Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 10,
+  "fields": {
+    "title": "ندوة ودورة التوعية الشاملة في أساسيات الأمن الرقمي وحماية الخصوصية",
+    "category": "courses",
+    "year": "2025",
+    "target_audience": "مفتوحة لجميع طلاب وكليات الجامعة",
+    "trainer_or_badge": "المدرب: د. عقيل معوضة",
+    "description": "فعالية توعوية كبرى على مستوى جامعة إقليم سبأ لتعزيز الوعي بالأمن الرقمي، الوقاية من الهندسة الاجتماعية والاختراقات، وحماية الحسابات والبيانات الشخصية.",
+    "display_order": 3,
+    "created_at": "2026-12-02T00:21:39.124Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 11,
+  "fields": {
+    "title": "استمرار مسار اللغة الإنجليزية الأكاديمية والتقنية (2025)",
+    "category": "courses",
+    "year": "2025",
+    "target_audience": "طلاب الكلية بمختلف المستويات",
+    "trainer_or_badge": "مستويات متقدمة",
+    "description": "مواصلة برنامج التأهيل اللغوي لتمكين الطلاب من مواكبة المراجع العلمية العالمية والوثائق التقنية في تخصصات الحاسوب.",
+    "display_order": 4,
+    "created_at": "2026-12-02T00:21:39.152Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 12,
+  "fields": {
+    "title": "حزمة دروس التقوية الأكاديمية والبرمجية (2025)",
+    "category": "courses",
+    "year": "2025",
+    "target_audience": "طلاب الكلية",
+    "trainer_or_badge": "دعم التحصيل العلمي",
+    "description": "تنفيذ سلسلة محاضرات تقوية شاملة في مقررات: التفاضل والتكامل، الفيزياء، الهياكل المتقطعة، بالإضافة إلى تطبيقات عملية مكثفة في لغة ++C.",
+    "display_order": 5,
+    "created_at": "2026-12-02T00:21:39.180Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 13,
+  "fields": {
+    "title": "لجنة استقبال وإرشاد الطلاب المستجدين للعام الجامعي 2025",
+    "category": "activities",
+    "year": "2025",
+    "target_audience": "الطلاب المستجدون في كافة التخصصات",
+    "trainer_or_badge": "إرشاد أكاديمي وميداني",
+    "description": "تشكيل لجنة ميدانية متكاملة لمرافقة الطلاب الجدد منذ لحظة التسجيل، تذليل الصعوبات الإدارية، تعريفهم بالبيئة الجامعية والخطط الدراسية، وتوجيههم في مساراتهم التخصصية.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:39.208Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 14,
+  "fields": {
+    "title": "الحفل السنوي لاستقبال الطلاب المستجدين وتكريم أوائل ومتفوقي الكلية (2025)",
+    "category": "activities",
+    "year": "2025",
+    "target_audience": "جميع أقسام ومستويات الكلية",
+    "trainer_or_badge": "فعالية مركزية كبرى",
+    "description": "إقامة حفل طلابي بهيج للترحيب بالدفعة الجديدة وتكريم الطلاب الأوائل والمتفوقين علمياً تحفيزاً لروح التنافس الأكاديمي والتميز.",
+    "display_order": 2,
+    "created_at": "2026-12-02T00:21:39.238Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 15,
+  "fields": {
+    "title": "دوري كليات جامعة إقليم سبأ لكرة القدم (2025)",
+    "category": "sports",
+    "year": "2025",
+    "target_audience": "منتخب الكلية",
+    "trainer_or_badge": "🥉 المركز الثالث على مستوى الجامعة",
+    "description": "مشاركة مشرّفة لمنتخب الكلية في البطولة الجامعية وتحقيق المركز الثالث بعد مباريات تنافسية قوية.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:39.265Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 16,
+  "fields": {
+    "title": "بطولة الكلية الداخلية للشطرنج والكرة الطائرة",
+    "category": "sports",
+    "year": "2025",
+    "target_audience": "طلاب جميع الأقسام",
+    "trainer_or_badge": "أنشطة رياضية وذهنية",
+    "description": "تنظيم دوري الشطرنج لتنمية مهارات التفكير الاستراتيجي بجانب بطولة الكرة الطائرة لتعزيز الروح الرياضية والتآخي بين طلاب الكلية.",
+    "display_order": 2,
+    "created_at": "2026-12-02T00:21:39.292Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 17,
+  "fields": {
+    "title": "الدورة التدريبية المتكاملة في برمجة لغة الجافا (Java Programming)",
+    "category": "courses",
+    "year": "2026",
+    "target_audience": "طلاب المستوى الثاني لجميع الأقسام",
+    "trainer_or_badge": "الجامعة القديمة — تطبيق عملي",
+    "description": "دورة برمجية متخصصة لطلاب المستوى الثاني لتأسيسهم في قواعد لغة Java والبرمجة كائنية التوجه (OOP) وبناء التطبيقات العملية.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:39.320Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 18,
+  "fields": {
+    "title": "دورة التقوية المكثفة في مقرر التفاضل والتكامل (2026)",
+    "category": "courses",
+    "year": "2026",
+    "target_audience": "طلاب المستوى الأول",
+    "trainer_or_badge": "تأسيس رياضي",
+    "description": "محاضرات تقوية تفاعلية لتبسيط مفاهيم النهايات والاشتقاق والتكامل وتدريب الطلاب على نماذج الاختبارات الجامعية.",
+    "display_order": 2,
+    "created_at": "2026-12-02T00:21:39.350Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 19,
+  "fields": {
+    "title": "لجنة استقبال وتوجيه الطلاب المستجدين (2026)",
+    "category": "activities",
+    "year": "2026",
+    "target_audience": "الطلاب الجدد بكافة الأقسام",
+    "trainer_or_badge": "إرشاد وتسجيل",
+    "description": "استمرار مبادرة الاستقبال السنوي لتسهيل إجراءات القبول والتسجيل، تقديم النصائح الأكاديمية لكل تخصص، ودمج المستجدين في الحياة الجامعية.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:39.378Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 20,
+  "fields": {
+    "title": "المهرجان السنوي لاستقبال المستجدين وتكريم المتفوقين لجميع التخصصات والمستويات (2026)",
+    "category": "activities",
+    "year": "2026",
+    "target_audience": "كافة الأقسام والمستويات الدراسية",
+    "trainer_or_badge": "تكريم شامل",
+    "description": "احتفالية كبرى جمعت طلاب وأكاديميي الكلية لتكريم أوائل جميع الأقسام والمستويات الدراسية والترحيب بالدفعة الجديدة.",
+    "display_order": 2,
+    "created_at": "2026-12-02T00:21:39.409Z"
+  }
+},
+{
+  "model": "academy.achievement",
+  "pk": 21,
+  "fields": {
+    "title": "البطولات والأنشطة الرياضية للعام الجامعي 2026",
+    "category": "sports",
+    "year": "2026",
+    "target_audience": "طلاب الكلية",
+    "trainer_or_badge": "⏳ قيد الإعداد والتنفيذ",
+    "description": "يجري حالياً الإعداد والتجهيز لإطلاق الموسم الرياضي الجديد لعام 2026 بمشاركة فرق جميع الأقسام.",
+    "display_order": 1,
+    "created_at": "2026-12-02T00:21:39.445Z"
+  }
+}
+]
