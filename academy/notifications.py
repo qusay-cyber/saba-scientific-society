@@ -1,10 +1,33 @@
 ﻿import os
+import threading
 from django.conf import settings
-from django.core.mail import EmailMessage, send_mail
+from django.core.mail import EmailMessage, get_connection
+
+
+def _send_email_background(subject, body, to_email, attachment_path=None):
+    """تشغيل إرسال البريد في خيط خلفي مستقل بمؤقت قصير لمنع تعليق السيرفر"""
+    def _worker():
+        try:
+            connection = get_connection(timeout=5)
+            email = EmailMessage(
+                subject=subject,
+                body=body,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=[to_email],
+                connection=connection,
+            )
+            if attachment_path and os.path.exists(attachment_path):
+                email.attach_file(attachment_path)
+            email.send(fail_silently=True)
+            print(f"[Email Background] Processed for {to_email}")
+        except Exception as e:
+            print(f"[Email Background Error]: {e}")
+
+    threading.Thread(target=_worker, daemon=True).start()
 
 
 def notify_enrollment_approved(enrollment):
-    """إرسال إشعار قبول الطالب في الدورة (بدون شهادة)"""
+    """إرسال إشعار قبول الطالب في الدورة في الخلفية دون تأخير الاستجابة"""
     student = enrollment.student
     if not student.email:
         return
@@ -21,14 +44,11 @@ def notify_enrollment_approved(enrollment):
         f"مع أطيب التحيات،\n"
         f"الجمعية العلمية — كلية تكنولوجيا المعلومات وعلوم الحاسوب"
     )
-    try:
-        send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [student.email], fail_silently=False)
-    except Exception as e:
-        print(f"[Email Error - Approval]: {e}")
+    _send_email_background(subject, body, student.email)
 
 
 def notify_certificate_issued(certificate):
-    """إرسال الشهادة الإلكترونية PDF مرفقة إلى البريد الإلكتروني للطالب فور إصدارها"""
+    """إرسال الشهادة الإلكترونية PDF مرفقة إلى البريد الإلكتروني للطالب في الخلفية"""
     enrollment = certificate.enrollment
     student = enrollment.student
     if not student.email:
@@ -46,17 +66,5 @@ def notify_certificate_issued(certificate):
         f"مع تمنياتنا لك بدوام التوفيق والتميز،\n"
         f"الجمعية العلمية — كلية تكنولوجيا المعلومات وعلوم الحاسوب"
     )
-
-    try:
-        email = EmailMessage(
-            subject=subject,
-            body=body,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            to=[student.email],
-        )
-        if certificate.pdf_file and os.path.exists(certificate.pdf_file.path):
-            email.attach_file(certificate.pdf_file.path)
-        email.send(fail_silently=False)
-        print(f"[Email Success] Certificate PDF sent to {student.email}")
-    except Exception as e:
-        print(f"[Email Error - Certificate]: {e}")
+    pdf_path = certificate.pdf_file.path if (certificate.pdf_file and os.path.exists(certificate.pdf_file.path)) else None
+    _send_email_background(subject, body, student.email, attachment_path=pdf_path)
