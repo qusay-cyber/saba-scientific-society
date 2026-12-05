@@ -360,7 +360,7 @@ export function App() {
       const res = await api.post('/auth/me/telegram_token/');
       const token = res.data.link_token;
       setTgToken(token);
-      window.open(`https://t.me/SabaScientificSocietyBot?start=${token}`, '_blank', 'noopener,noreferrer');
+      window.location.href = `https://t.me/SabaScientificSocietyBot?start=${token}`;
     } catch {
       alert('تعذر توليد رمز الربط');
     }
