@@ -6,7 +6,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from .models import Certificate
-from .certificates import generate_certificate_assets
+from academy.services.certificates import generate_certificate_assets
 
 
 @api_view(["POST"])
@@ -21,7 +21,6 @@ def serve_media_with_cert_recovery(request, path):
     if os.path.exists(full_path):
         return serve(request, path, document_root=settings.MEDIA_ROOT)
 
-    # إذا كان الملف المطلوب شهادة PDF غير موجودة على القرص المؤقت، نعيد توليدها فوراً
     if path.startswith("certificates/pdfs/") and path.endswith(".pdf"):
         filename = os.path.basename(path)
         serial_prefix = filename.split("_")[0]
