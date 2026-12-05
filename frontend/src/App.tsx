@@ -358,7 +358,9 @@ export function App() {
   const handleGenerateTelegramToken = async () => {
     try {
       const res = await api.post('/auth/me/telegram_token/');
-      setTgToken(res.data.link_token);
+      const token = res.data.link_token;
+      setTgToken(token);
+      window.open(`https://t.me/SabaScientificSocietyBot?start=${token}`, '_blank', 'noopener,noreferrer');
     } catch {
       alert('تعذر توليد رمز الربط');
     }
@@ -977,7 +979,7 @@ export function App() {
             </div>
             {tgToken && (
               <div className="w-full bg-sky-50 border border-sky-200 p-4 rounded-xl text-sm text-sky-900">
-                أرسل هذا الأمر إلى بوت الجمعية في تيليجرام لإكمال الربط: <code className="font-bold bg-white px-2 py-1 rounded">/start {tgToken}</code>
+                أرسل هذا الأمر إلى بوت الجمعية في تيليجرام لإكمال الربط: <code className="font-bold bg-white px-2 py-1 rounded">/start {tgToken}</code> <a href={`https://t.me/SabaScientificSocietyBot?start=${tgToken}`} target="_blank" rel="noopener noreferrer" className="inline-block mr-2 bg-sky-600 hover:bg-sky-700 text-white px-3 py-1 rounded-lg font-bold text-xs">فتح البوت في تيليجرام ↗</a>
               </div>
             )}
           </div>

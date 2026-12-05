@@ -12,6 +12,7 @@ from academy.views import (
     StudentRegisterView, MeProfileView, PublicCertificateVerifyView,
     AchievementViewSet
 )
+from academy.telegram_webhook import telegram_webhook
 
 class UniversityTokenSerializer(TokenObtainPairSerializer):
     username_field = 'university_id'
@@ -33,5 +34,6 @@ urlpatterns = [
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
     path('api/auth/me/', MeProfileView.as_view(), name='me-profile'),
     path('api/certificates/verify/<str:serial_number>/', PublicCertificateVerifyView.as_view(), name='cert-verify'),
+    path('api/telegram/webhook/', telegram_webhook, name='telegram-webhook'),
     path('api/', include(router.urls)),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
