@@ -1,7 +1,5 @@
 from django.contrib import admin
-from django.urls import path, include
-from django.conf import settings
-from django.conf.urls.static import static
+from django.urls import path, include, re_path
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -13,6 +11,7 @@ from academy.views import (
     AchievementViewSet
 )
 from academy.telegram_webhook import telegram_webhook
+from academy.media_and_tg import generate_telegram_token_view, serve_media_with_cert_recovery
 
 class UniversityTokenSerializer(TokenObtainPairSerializer):
     username_field = 'university_id'
@@ -33,7 +32,9 @@ urlpatterns = [
     path('api/auth/login/', UniversityTokenView.as_view(), name='token-obtain'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
     path('api/auth/me/', MeProfileView.as_view(), name='me-profile'),
+    path('api/auth/me/telegram_token/', generate_telegram_token_view, name='telegram-token'),
     path('api/certificates/verify/<str:serial_number>/', PublicCertificateVerifyView.as_view(), name='cert-verify'),
     path('api/telegram/webhook/', telegram_webhook, name='telegram-webhook'),
     path('api/', include(router.urls)),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    re_path(r'^media/(?P<path>.*)$', serve_media_with_cert_recovery),
+]
