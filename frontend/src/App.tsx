@@ -43,9 +43,18 @@ export function App() {
   const [achYearFilter, setAchYearFilter] = useState<string>('all');
   const [selectedCourseReportFilter, setSelectedCourseReportFilter] = useState<string>('all');
 
-  // Auth Modal State
+  // Auth Modal State (Unified Sign In / Sign Up + OTP + Google OAuth)
   const [authOpen, setAuthOpen] = useState(false);
   const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [otpStep, setOtpStep] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authSuccessMsg, setAuthSuccessMsg] = useState('');
+  const [googlePendingProfile, setGooglePendingProfile] = useState<{
+    credential: string;
+    email: string;
+    full_name: string;
+  } | null>(null);
   const [authForm, setAuthForm] = useState({
     university_id: '',
     email: '',
@@ -148,28 +157,133 @@ export function App() {
     }
   };
 
+  const resetAuthModalState = (registerMode = false) => {
+    setIsRegisterMode(registerMode);
+    setOtpStep(false);
+    setOtpCode('');
+    setAuthError('');
+    setAuthSuccessMsg('');
+    setGooglePendingProfile(null);
+  };
+
+  useEffect(() => {
+    if (!authOpen || googlePendingProfile || otpStep) return;
+    const clientId = '630078474338-iet4tdfissj27ma7fgrrdte90vs84hnu.apps.googleusercontent.com';
+    const timer = window.setTimeout(() => {
+      const g = (window as any).google;
+      const btnContainer = document.getElementById('google-signin-btn');
+      if (g?.accounts?.id && btnContainer) {
+        g.accounts.id.initialize({
+          client_id: clientId,
+          callback: async (response: any) => {
+            if (!response?.credential) return;
+            setAuthError('');
+            setAuthLoading(true);
+            try {
+              const res = await api.post('/auth/google/', { credential: response.credential });
+              if (res.data.status === 'authenticated') {
+                localStorage.setItem('access_token', res.data.access);
+                localStorage.setItem('refresh_token', res.data.refresh);
+                await fetchProfileAndEnrollments();
+                setAuthOpen(false);
+              } else if (res.data.status === 'needs_profile') {
+                setGooglePendingProfile({
+                  credential: response.credential,
+                  email: res.data.email,
+                  full_name: res.data.full_name,
+                });
+                setAuthForm((prev) => ({
+                  ...prev,
+                  email: res.data.email,
+                  full_name: res.data.full_name,
+                }));
+              }
+            } catch (err: any) {
+              setAuthError(err.response?.data?.detail || '\u062a\u0639\u0630\u0631 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0639\u0628\u0631 Google.');
+            } finally {
+              setAuthLoading(false);
+            }
+          },
+        });
+        btnContainer.innerHTML = '';
+        g.accounts.id.renderButton(btnContainer, {
+          theme: 'outline',
+          size: 'large',
+          width: 340,
+          text: 'continue_with',
+          locale: lang === 'ar' ? 'ar' : 'en',
+        });
+      }
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [authOpen, isRegisterMode, otpStep, googlePendingProfile, lang]);
+
+  const handleGoogleProfileComplete = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!googlePendingProfile) return;
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      const res = await api.post('/auth/google/', {
+        credential: googlePendingProfile.credential,
+        university_id: authForm.university_id,
+        department: authForm.department,
+        academic_level: authForm.academic_level,
+        phone: authForm.phone,
+      });
+      localStorage.setItem('access_token', res.data.access);
+      localStorage.setItem('refresh_token', res.data.refresh);
+      await fetchProfileAndEnrollments();
+      setGooglePendingProfile(null);
+      setAuthOpen(false);
+    } catch (err: any) {
+      setAuthError(err.response?.data?.detail || '\u062a\u0639\u0630\u0631 \u0625\u0643\u0645\u0627\u0644 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0633\u0627\u0628.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError('');
+    setAuthSuccessMsg('');
+    setAuthLoading(true);
     try {
       if (isRegisterMode) {
-        await api.post('/auth/register/', authForm);
+        if (!otpStep) {
+          const res = await api.post('/auth/send-otp/', authForm);
+          setOtpStep(true);
+          setAuthSuccessMsg(res.data.detail || '\u062a\u0645 \u0625\u0631\u0633\u0627\u0644 \u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642 \u0625\u0644\u0649 \u0628\u0631\u064a\u062f\u0643.');
+        } else {
+          const verifyRes = await api.post('/auth/verify-register/', {
+            ...authForm,
+            otp_code: otpCode,
+          });
+          localStorage.setItem('access_token', verifyRes.data.access);
+          localStorage.setItem('refresh_token', verifyRes.data.refresh);
+          await fetchProfileAndEnrollments();
+          resetAuthModalState(false);
+          setAuthOpen(false);
+        }
+      } else {
+        const loginRes = await api.post('/auth/login/', {
+          university_id: authForm.university_id,
+          password: authForm.password,
+        });
+        localStorage.setItem('access_token', loginRes.data.access);
+        localStorage.setItem('refresh_token', loginRes.data.refresh);
+        await fetchProfileAndEnrollments();
+        setAuthOpen(false);
       }
-      const loginRes = await api.post('/auth/login/', {
-        university_id: authForm.university_id,
-        password: authForm.password,
-      });
-      localStorage.setItem('access_token', loginRes.data.access);
-      localStorage.setItem('refresh_token', loginRes.data.refresh);
-      await fetchProfileAndEnrollments();
-      setAuthOpen(false);
     } catch (err: any) {
       setAuthError(
         err.response?.data?.detail ||
           (lang === 'ar'
-            ? 'تأكد من صحة الرقم الجامعي وكلمة المرور'
-            : 'Please verify your University ID and password')
+            ? '\u062a\u0623\u0643\u062f \u0645\u0646 \u0635\u062d\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u062f\u062e\u0644\u0629 \u0648\u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649'
+            : 'Please verify your details and try again')
       );
+    } finally {
+      setAuthLoading(false);
     }
   };
 
@@ -1334,68 +1448,276 @@ export function App() {
 
       {/* ==================== AUTH MODAL ==================== */}
       {authOpen && (
-        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative">
-            <button onClick={() => setAuthOpen(false)} className="absolute top-5 left-5 text-slate-400 hover:text-slate-700">
+        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-slate-100 relative my-8">
+            <button
+              onClick={() => {
+                resetAuthModalState(false);
+                setAuthOpen(false);
+              }}
+              className="absolute top-5 left-5 text-slate-400 hover:text-slate-700 transition"
+            >
               <XCircle className="w-6 h-6" />
             </button>
-            <h3 className="text-2xl font-extrabold mb-6 text-center">
-              {isRegisterMode ? 'إنشاء حساب طالب جديد' : 'تسجيل الدخول للمنصة'}
-            </h3>
-            {authError && <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-xl text-xs font-medium text-center">{authError}</div>}
-            <form onSubmit={handleAuthSubmit} className="space-y-4">
-              <input
-                required
-                placeholder="الرقم الجامعي (مثال: 202410150)"
-                value={authForm.university_id}
-                onChange={(e) => setAuthForm({ ...authForm, university_id: e.target.value })}
-                className="w-full border rounded-xl px-4 py-3 text-sm"
-              />
-              {isRegisterMode && (
-                <>
-                  <input required placeholder="الاسم الرباعي الكامل" value={authForm.full_name} onChange={(e) => setAuthForm({ ...authForm, full_name: e.target.value })} className="w-full border rounded-xl px-4 py-3 text-sm" />
-                  <input required type="email" placeholder="البريد الإلكتروني (لاستلام الشهادات)" value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} className="w-full border rounded-xl px-4 py-3 text-sm" />
-                  <input required placeholder="رقم الواتساب / الهاتف" value={authForm.phone} onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })} className="w-full border rounded-xl px-4 py-3 text-sm" />
-                  <div className="grid grid-cols-2 gap-3">
-                    <select value={authForm.department} onChange={(e) => setAuthForm({ ...authForm, department: e.target.value })} className="border rounded-xl px-3 py-3 text-sm">
-                      <option value="cyber">الأمن السيبراني</option>
-                      <option value="ai">الذكاء الاصطناعي</option>
-                      <option value="cs">علوم الحاسوب</option>
-                      <option value="it">تقنية المعلومات</option>
-                      <option value="is">نظم المعلومات</option>
-                    </select>
-                    <select value={authForm.academic_level} onChange={(e) => setAuthForm({ ...authForm, academic_level: Number(e.target.value) })} className="border rounded-xl px-3 py-3 text-sm">
-                      <option value={1}>المستوى الأول</option>
-                      <option value={2}>المستوى الثاني</option>
-                      <option value={3}>المستوى الثالث</option>
-                      <option value={4}>المستوى الرابع</option>
-                    </select>
-                  </div>
-                </>
-              )}
-              <input
-                required
-                type="password"
-                placeholder="كلمة المرور"
-                value={authForm.password}
-                onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
-                className="w-full border rounded-xl px-4 py-3 text-sm"
-              />
-              <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold transition">
-                {isRegisterMode ? 'تسجيل الحساب والدخول' : 'تسجيل الدخول'}
-              </button>
-            </form>
-            <div className="mt-5 text-center text-xs text-slate-500">
-              {isRegisterMode ? (
-                <button onClick={() => setIsRegisterMode(false)} className="text-blue-600 font-bold hover:underline">
-                  لديك حساب بالفعل؟ تسجيل الدخول
-                </button>
-              ) : (
-                <button onClick={() => setIsRegisterMode(true)} className="text-blue-600 font-bold hover:underline">
-                  طالب جديد في الكلية؟ أنشئ حسابك الجامعي الآن
-                </button>
-              )}
+
+            <div className="text-center mb-5">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 mb-3">
+                <Shield className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                {googlePendingProfile
+                  ? '\u0625\u0643\u0645\u0627\u0644 \u0645\u0644\u0641\u0643 \u0627\u0644\u062c\u0627\u0645\u0639\u064a'
+                  : otpStep
+                  ? '\u062a\u0623\u0643\u064a\u062f \u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a'
+                  : isRegisterMode
+                  ? '\u0625\u0646\u0634\u0627\u0621 \u062d\u0633\u0627\u0628 \u062c\u0627\u0645\u0639\u064a \u062c\u062f\u064a\u062f'
+                  : '\u0628\u0648\u0627\u0628\u0629 \u0627\u0644\u062f\u062e\u0648\u0644 \u0627\u0644\u0645\u0648\u062d\u062f\u0629'}
+              </h3>
+              <p className="text-xs text-slate-500 mt-1">
+                \u0627\u0644\u062c\u0645\u0639\u064a\u0629 \u0627\u0644\u0639\u0644\u0645\u064a\u0629 - \u0643\u0644\u064a\u0629 \u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0648\u0639\u0644\u0648\u0645 \u0627\u0644\u062d\u0627\u0633\u0648\u0628
+              </p>
             </div>
+
+            {!googlePendingProfile && !otpStep && (
+              <div className="grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-5 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => resetAuthModalState(false)}
+                  className={`py-2.5 rounded-xl transition ${
+                    !isRegisterMode ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 (Sign In)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => resetAuthModalState(true)}
+                  className={`py-2.5 rounded-xl transition ${
+                    isRegisterMode ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  \u062d\u0633\u0627\u0628 \u062c\u062f\u064a\u062f (Sign Up)
+                </button>
+              </div>
+            )}
+
+            {authError && (
+              <div className="mb-4 p-3 bg-red-50 border border-red-100 text-red-700 rounded-xl text-xs font-medium text-center">
+                {authError}
+              </div>
+            )}
+            {authSuccessMsg && (
+              <div className="mb-4 p-3 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-xl text-xs font-medium text-center">
+                {authSuccessMsg}
+              </div>
+            )}
+
+            {googlePendingProfile ? (
+              <form onSubmit={handleGoogleProfileComplete} className="space-y-3.5">
+                <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700">
+                  Google: <strong className="text-blue-800">{googlePendingProfile.email}</strong>
+                </div>
+                <input
+                  required
+                  placeholder="\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u062c\u0627\u0645\u0639\u064a (202410150)"
+                  value={authForm.university_id}
+                  onChange={(e) => setAuthForm({ ...authForm, university_id: e.target.value })}
+                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                />
+                <input
+                  required
+                  placeholder="\u0631\u0642\u0645 \u0627\u0644\u0648\u0627\u062a\u0633\u0627\u0628 / \u0627\u0644\u0647\u0627\u062a\u0641"
+                  value={authForm.phone}
+                  onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })}
+                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                />
+                <div className="grid grid-cols-2 gap-3">
+                  <select
+                    value={authForm.department}
+                    onChange={(e) => setAuthForm({ ...authForm, department: e.target.value })}
+                    className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
+                  >
+                    <option value="cyber">\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a</option>
+                    <option value="ai">\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a</option>
+                    <option value="cs">\u0639\u0644\u0648\u0645 \u0627\u0644\u062d\u0627\u0633\u0648\u0628</option>
+                    <option value="it">\u062a\u0642\u0646\u064a\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a</option>
+                    <option value="is">\u0646\u0638\u0645 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a</option>
+                  </select>
+                  <select
+                    value={authForm.academic_level}
+                    onChange={(e) => setAuthForm({ ...authForm, academic_level: Number(e.target.value) })}
+                    className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
+                  >
+                    <option value={1}>\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0623\u0648\u0644</option>
+                    <option value={2}>\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062b\u0627\u0646\u064a</option>
+                    <option value={3}>\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062b\u0627\u0644\u062b</option>
+                    <option value={4}>\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0631\u0627\u0628\u0639</option>
+                  </select>
+                </div>
+                <button
+                  type="submit"
+                  disabled={authLoading}
+                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-blue-600/20"
+                >
+                  {authLoading ? '...' : '\u0625\u0643\u0645\u0627\u0644 \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0648\u0627\u0644\u062f\u062e\u0648\u0644'}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleAuthSubmit} className="space-y-3.5">
+                {otpStep ? (
+                  <>
+                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 text-center leading-relaxed">
+                      \u0623\u062f\u062e\u0644 \u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642 (6 \u0623\u0631\u0642\u0627\u0645) \u0627\u0644\u0645\u0631\u0633\u0644 \u0625\u0644\u0649:
+                      <div className="font-bold text-slate-900 mt-1" dir="ltr">{authForm.email}</div>
+                    </div>
+                    <input
+                      required
+                      maxLength={6}
+                      inputMode="numeric"
+                      pattern="[0-9]{6}"
+                      placeholder="000000"
+                      value={otpCode}
+                      onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      className="w-full border-2 border-blue-200 focus:border-blue-600 rounded-2xl px-4 py-3.5 text-center text-2xl font-extrabold tracking-[0.45em] focus:outline-none"
+                      dir="ltr"
+                    />
+                    <button
+                      type="submit"
+                      disabled={authLoading || otpCode.length !== 6}
+                      className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-emerald-600/20"
+                    >
+                      {authLoading ? '...' : '\u062a\u0623\u0643\u064a\u062f \u0627\u0644\u0631\u0645\u0632 \u0648\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062d\u0633\u0627\u0628'}
+                    </button>
+                    <div className="flex items-center justify-between text-xs pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOtpStep(false);
+                          setOtpCode('');
+                          setAuthSuccessMsg('');
+                        }}
+                        className="text-slate-500 hover:text-slate-800 underline"
+                      >
+                        \u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a
+                      </button>
+                      <button
+                        type="button"
+                        disabled={authLoading}
+                        onClick={async () => {
+                          setAuthError('');
+                          setAuthLoading(true);
+                          try {
+                            const res = await api.post('/auth/send-otp/', authForm);
+                            setAuthSuccessMsg(res.data.detail || 'OTP sent.');
+                          } catch (err: any) {
+                            setAuthError(err.response?.data?.detail || 'Error resending OTP.');
+                          } finally {
+                            setAuthLoading(false);
+                          }
+                        }}
+                        className="text-blue-600 font-bold hover:underline"
+                      >
+                        \u0625\u0639\u0627\u062f\u0629 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0645\u0632
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <input
+                      required
+                      placeholder="\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u062c\u0627\u0645\u0639\u064a (202410150)"
+                      value={authForm.university_id}
+                      onChange={(e) => setAuthForm({ ...authForm, university_id: e.target.value })}
+                      className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                    />
+                    {isRegisterMode && (
+                      <>
+                        <input
+                          required
+                          placeholder="\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0631\u0628\u0627\u0639\u064a \u0627\u0644\u0643\u0627\u0645\u0644"
+                          value={authForm.full_name}
+                          onChange={(e) => setAuthForm({ ...authForm, full_name: e.target.value })}
+                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                        />
+                        <input
+                          required
+                          type="email"
+                          placeholder="\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a"
+                          value={authForm.email}
+                          onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
+                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                        />
+                        <input
+                          required
+                          placeholder="\u0631\u0642\u0645 \u0627\u0644\u0648\u0627\u062a\u0633\u0627\u0628 / \u0627\u0644\u0647\u0627\u062a\u0641"
+                          value={authForm.phone}
+                          onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })}
+                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                        />
+                        <div className="grid grid-cols-2 gap-3">
+                          <select
+                            value={authForm.department}
+                            onChange={(e) => setAuthForm({ ...authForm, department: e.target.value })}
+                            className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
+                          >
+                            <option value="cyber">\u0627\u0644\u0623\u0645\u0646 \u0627\u0644\u0633\u064a\u0628\u0631\u0627\u0646\u064a</option>
+                            <option value="ai">\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a</option>
+                            <option value="cs">\u0639\u0644\u0648\u0645 \u0627\u0644\u062d\u0627\u0633\u0648\u0628</option>
+                            <option value="it">\u062a\u0642\u0646\u064a\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a</option>
+                            <option value="is">\u0646\u0638\u0645 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a</option>
+                          </select>
+                          <select
+                            value={authForm.academic_level}
+                            onChange={(e) => setAuthForm({ ...authForm, academic_level: Number(e.target.value) })}
+                            className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
+                          >
+                            <option value={1}>\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0623\u0648\u0644</option>
+                            <option value={2}>\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062b\u0627\u0646\u064a</option>
+                            <option value={3}>\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062b\u0627\u0644\u062b</option>
+                            <option value={4}>\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0631\u0627\u0628\u0639</option>
+                          </select>
+                        </div>
+                      </>
+                    )}
+                    <input
+                      required
+                      type="password"
+                      placeholder="\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 (6 \u0623\u062d\u0631\u0641 \u0641\u0623\u0643\u062b\u0631)"
+                      value={authForm.password}
+                      onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+                      className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                    />
+                    <button
+                      type="submit"
+                      disabled={authLoading}
+                      className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-blue-600/20"
+                    >
+                      {authLoading
+                        ? '...'
+                        : isRegisterMode
+                        ? '\u0625\u0631\u0633\u0627\u0644 \u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642 \u0625\u0644\u0649 \u0627\u0644\u0628\u0631\u064a\u062f'
+                        : '\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644'}
+                    </button>
+                  </>
+                )}
+              </form>
+            )}
+
+            {!googlePendingProfile && !otpStep && (
+              <>
+                <div className="relative my-5">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-slate-200" />
+                  </div>
+                  <div className="relative flex justify-center text-xs">
+                    <span className="bg-white px-3 text-slate-400 font-medium">\u0623\u0648 \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 \u0639\u0628\u0631</span>
+                  </div>
+                </div>
+                <div className="flex justify-center">
+                  <div id="google-signin-btn" className="min-h-[42px]" />
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
