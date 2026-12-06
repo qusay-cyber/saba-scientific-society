@@ -127,6 +127,7 @@ class EnrollmentViewSet(viewsets.ModelViewSet):
             enrollment.status = decision
             enrollment.rejection_reason = reason
             enrollment.reviewed_by = request.user
+            enrollment._skip_signal_notify = True
             enrollment.save()
 
             if decision == Enrollment.Status.APPROVED:
