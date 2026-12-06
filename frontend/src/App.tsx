@@ -1462,7 +1462,7 @@ export function App() {
 
             <div className="text-center mb-5">
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 mb-3">
-                <Shield className="w-6 h-6" />
+                <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
                 {googlePendingProfile
