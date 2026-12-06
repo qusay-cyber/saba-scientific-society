@@ -134,7 +134,10 @@ class EnrollmentViewSet(viewsets.ModelViewSet):
 
             if enrollment.student.telegram_chat_id:
                 if decision == Enrollment.Status.APPROVED:
-                    msg = f"✅ تم قبول تسجيلك في دورة: <b>{enrollment.course.title}</b>"
+                    msg = f"✅ تم قبول تسجيلك في دورة: <b>{enrollment.course.title}</b>
+
+المسؤول العلمي
+قصي العصيمي"
                 else:
                     msg = f"❌ نعتذر، لم يتم قبول طلبك في دورة: <b>{enrollment.course.title}</b>\nالسبب: {reason}"
                 send_telegram_message(enrollment.student.telegram_chat_id, msg)
