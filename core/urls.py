@@ -12,6 +12,8 @@ from academy.views import (
 )
 from academy.telegram_webhook import telegram_webhook
 from academy.media_and_tg import generate_telegram_token_view, serve_media_with_cert_recovery
+from academy.otp_auth import send_registration_otp, verify_otp_and_register
+from academy.google_oauth import google_auth_view
 
 class UniversityTokenSerializer(TokenObtainPairSerializer):
     username_field = 'university_id'
@@ -29,6 +31,9 @@ router.register(r'achievements', AchievementViewSet, basename='achievements')
 urlpatterns = [
     path('saba-sec-portal-99/', admin.site.urls),
     path('api/auth/register/', StudentRegisterView.as_view(), name='student-register'),
+    path('api/auth/send-otp/', send_registration_otp, name='send-registration-otp'),
+    path('api/auth/verify-register/', verify_otp_and_register, name='verify-otp-register'),
+    path('api/auth/google/', google_auth_view, name='google-auth'),
     path('api/auth/login/', UniversityTokenView.as_view(), name='token-obtain'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
     path('api/auth/me/', MeProfileView.as_view(), name='me-profile'),
