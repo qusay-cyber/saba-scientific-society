@@ -1,4 +1,4 @@
-import axios from 'axios';
+﻿import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
@@ -16,6 +16,82 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+let isRefreshing = false;
+let failedQueue: Array<{ resolve: (token: string) => void; reject: (err: unknown) => void }> = [];
+
+const processQueue = (error: unknown, token: string | null = null) => {
+  failedQueue.forEach((prom) => {
+    if (error) prom.reject(error);
+    else if (token) prom.resolve(token);
+  });
+  failedQueue = [];
+};
+
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config;
+    const status = error.response?.status;
+    const detailText = String(error.response?.data?.detail || '');
+
+    if (
+      status === 401 &&
+      !originalRequest?._retry &&
+      !originalRequest?.url?.includes('/auth/login/') &&
+      !originalRequest?.url?.includes('/auth/refresh/')
+    ) {
+      const refreshToken = localStorage.getItem('refresh_token');
+      if (refreshToken) {
+        if (isRefreshing) {
+          return new Promise((resolve, reject) => {
+            failedQueue.push({
+              resolve: (newToken: string) => {
+                originalRequest.headers.Authorization = `Bearer ${newToken}`;
+                resolve(api(originalRequest));
+              },
+              reject,
+            });
+          });
+        }
+
+        originalRequest._retry = true;
+        isRefreshing = true;
+
+        try {
+          const res = await axios.post(`${API_BASE_URL}/auth/refresh/`, { refresh: refreshToken });
+          const newAccess = res.data.access;
+          localStorage.setItem('access_token', newAccess);
+          if (res.data.refresh) {
+            localStorage.setItem('refresh_token', res.data.refresh);
+          }
+          api.defaults.headers.common.Authorization = `Bearer ${newAccess}`;
+          originalRequest.headers.Authorization = `Bearer ${newAccess}`;
+          processQueue(null, newAccess);
+          return api(originalRequest);
+        } catch (refreshError) {
+          processQueue(refreshError, null);
+          localStorage.removeItem('access_token');
+          localStorage.removeItem('refresh_token');
+          window.dispatchEvent(new CustomEvent('saba:session-expired'));
+          return Promise.reject(new Error('انتهت صلاحية جلستك، يرجى تسجيل الدخول مجدداً.'));
+        } finally {
+          isRefreshing = false;
+        }
+      } else {
+        localStorage.removeItem('access_token');
+        window.dispatchEvent(new CustomEvent('saba:session-expired'));
+        return Promise.reject(new Error('يرجى تسجيل الدخول أولاً للمتابعة.'));
+      }
+    }
+
+    if (detailText.includes('تأشيرة') || detailText.toLowerCase().includes('token')) {
+      error.response.data.detail = 'انتهت صلاحية الجلسة، يرجى تسجيل الدخول مجدداً.';
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 export interface LeadershipMember {
   id: number;

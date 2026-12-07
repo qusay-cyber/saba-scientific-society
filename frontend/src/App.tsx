@@ -157,6 +157,30 @@ export function App() {
     }
   };
 
+  const [adminUsers, setAdminUsers] = useState<UserProfile[]>([]);
+  const [editingCourse, setEditingCourse] = useState<Course | null>(null);
+
+  const fetchAdminUsers = async () => {
+    try {
+      const res = await api.get('/users/');
+      setAdminUsers(Array.isArray(res.data) ? res.data : res.data?.results || []);
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    const onSessionExpired = () => {
+      setUser(null);
+      setMyEnrollments([]);
+      setEnrollModalCourse(null);
+      setAuthError('انتهت صلاحية جلستك، يرجى تسجيل الدخول مجدداً للمتابعة.');
+      setAuthOpen(true);
+    };
+    window.addEventListener('saba:session-expired', onSessionExpired);
+    return () => window.removeEventListener('saba:session-expired', onSessionExpired);
+  }, []);
+
   const resetAuthModalState = (registerMode = false) => {
     setIsRegisterMode(registerMode);
     setOtpStep(false);
@@ -446,6 +470,71 @@ export function App() {
       fetchPublicData();
     } catch {
       alert('تأكد من صلاحيات الإدارة واكتمال الحقول');
+    }
+  };
+
+  const handleDeleteCourse = async (courseId: number, title: string) => {
+    if (!window.confirm(`هل أنت متأكد من حذف الدورة "${title}" نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`)) return;
+    try {
+      await api.delete(`/courses/${courseId}/`);
+      alert('✅ تم حذف الدورة بنجاح.');
+      fetchPublicData();
+    } catch (err: any) {
+      alert(`تعذر حذف الدورة: ${err?.response?.data?.detail || err?.message}`);
+    }
+  };
+
+  const handleToggleCourseStatus = async (course: Course) => {
+    const nextStatus = course.status === 'open' ? 'closed' : 'open';
+    try {
+      await api.patch(`/courses/${course.id}/`, { status: nextStatus });
+      fetchPublicData();
+    } catch (err: any) {
+      alert(`تعذر تغيير حالة الدورة: ${err?.response?.data?.detail || err?.message}`);
+    }
+  };
+
+  const handleSaveEditedCourse = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCourse) return;
+    try {
+      await api.patch(`/courses/${editingCourse.id}/`, {
+        title: editingCourse.title,
+        instructor: editingCourse.instructor,
+        location: editingCourse.location,
+        max_seats: editingCourse.max_seats,
+        description: editingCourse.description,
+        status: editingCourse.status,
+      });
+      alert('✅ تم تحديث بيانات الدورة بنجاح.');
+      setEditingCourse(null);
+      fetchPublicData();
+    } catch (err: any) {
+      alert(`تعذر تعديل الدورة: ${err?.response?.data?.detail || err?.message}`);
+    }
+  };
+
+  const handleDeleteAchievement = async (achId: number, title: string) => {
+    if (!window.confirm(`هل تريد حذف الإنجاز "${title}" نهائياً؟`)) return;
+    try {
+      await api.delete(`/achievements/${achId}/`);
+      alert('✅ تم حذف الإنجاز.');
+      fetchPublicData();
+    } catch (err: any) {
+      alert(`تعذر حذف الإنجاز: ${err?.response?.data?.detail || err?.message}`);
+    }
+  };
+
+  const handleUpdateUserRole = async (targetUser: UserProfile, newRole: string) => {
+    try {
+      await api.patch(`/users/${targetUser.id}/`, {
+        role: newRole,
+        is_member_approved: newRole !== 'student' ? true : targetUser.is_member_approved,
+      });
+      alert(`✅ تم تحديث صلاحية ${targetUser.full_name} بنجاح.`);
+      fetchAdminUsers();
+    } catch (err: any) {
+      alert(`تعذر تحديث الصلاحية: ${err?.response?.data?.detail || err?.message}`);
     }
   };
 
