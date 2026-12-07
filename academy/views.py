@@ -101,6 +101,49 @@ class CourseViewSet(viewsets.ModelViewSet):
             return Response(EnrollmentSerializer(enrollment).data, status=status.HTTP_201_CREATED)
 
 
+
+    @action(detail=True, methods=['get'], permission_classes=[IsCommitteeAdmin])
+    def export_roster(self, request, pk=None):
+        course = self.get_object()
+        only_approved = request.query_params.get('only_approved') == '1'
+        qs = course.enrollments.select_related('student').all().order_by('student__full_name')
+        if only_approved:
+            qs = qs.filter(status=Enrollment.Status.APPROVED)
+
+        rows = []
+        for idx, enr in enumerate(qs, start=1):
+            cert = getattr(enr, 'certificate', None)
+            rows.append({
+                'index': idx,
+                'full_name': enr.student.full_name,
+                'university_id': enr.student.university_id,
+                'department': enr.student.department,
+                'academic_level': enr.student.academic_level,
+                'phone': enr.student.phone or '',
+                'email': enr.student.email or '',
+                'status': enr.get_status_display(),
+                'status_code': enr.status,
+                'attended': 'حاضر / مجتاز' if enr.attended else 'لم يُعتمد بعد',
+                'attended_bool': enr.attended,
+                'certificate_serial': cert.serial_number if cert else '—',
+                'registered_at': enr.registered_at.strftime('%Y-%m-%d %H:%M'),
+            })
+
+        return Response({
+            'course': {
+                'id': course.id,
+                'title': course.title,
+                'instructor': course.instructor,
+                'location': course.location,
+                'start_date': course.start_date.strftime('%Y-%m-%d'),
+                'end_date': course.end_date.strftime('%Y-%m-%d'),
+                'max_seats': course.max_seats,
+                'approved_count': course.approved_count,
+            },
+            'rows': rows
+        })
+
+
 class EnrollmentViewSet(viewsets.ModelViewSet):
     serializer_class = EnrollmentSerializer
     permission_classes = [IsAuthenticated]
