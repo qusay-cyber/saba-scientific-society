@@ -5,7 +5,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 
-from .models import Course, Enrollment, Certificate, Announcement, AuditLog, Achievement
+from .models import Notification, Course, Enrollment, Certificate, Announcement, AuditLog, Achievement
 from .serializers import (
     CourseSerializer, EnrollmentSerializer, CertificateVerifySerializer,
     AnnouncementSerializer, RegisterStudentSerializer, UserProfileSerializer
@@ -231,3 +231,29 @@ class UserManagementViewSet(viewsets.ModelViewSet):
     queryset = get_user_model().objects.all().order_by('-id')
     serializer_class = AdminUserManageSerializer
     permission_classes = [IsCommitteeAdmin]
+
+
+class NotificationSerializer(drf_serializers.ModelSerializer):
+    class Meta:
+        model = Notification
+        fields = ['id', 'title', 'message', 'notif_type', 'link_tab', 'is_read', 'created_at']
+
+
+class NotificationViewSet(viewsets.ModelViewSet):
+    serializer_class = NotificationSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Notification.objects.filter(recipient=self.request.user)
+
+    @action(detail=True, methods=['post'])
+    def mark_read(self, request, pk=None):
+        notif = self.get_object()
+        notif.is_read = True
+        notif.save(update_fields=['is_read'])
+        return Response({'status': 'ok'})
+
+    @action(detail=False, methods=['post'])
+    def mark_all_read(self, request):
+        self.get_queryset().filter(is_read=False).update(is_read=True)
+        return Response({'status': 'ok'})
