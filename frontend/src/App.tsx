@@ -565,23 +565,24 @@ export function App() {
         alert('لا يوجد طلاب مسجلون في هذه الدورة حتى الآن.');
         return;
       }
-      const win = window.open('', '_blank', 'width=1000,height=750');
+      const win = window.open('', '_blank', 'width=1050,height=800');
       if (!win) {
         alert('يرجى السماح بالنوافذ المنبثقة لعرض كشف الطباعة.');
         return;
       }
+      const origin = window.location.origin;
       const tableRows = rows
         .map(
           (r: any) => `
           <tr>
             <td>${r.index}</td>
-            <td style="text-align:right;font-weight:bold;">${r.full_name}</td>
-            <td>${r.university_id}</td>
+            <td style="text-align:right;font-weight:bold;padding-right:10px;">${r.full_name}</td>
+            <td style="font-family:monospace;font-size:13px;">${r.university_id}</td>
             <td>${r.department} - م${r.academic_level}</td>
             <td>${r.status}</td>
             <td>${r.attended}</td>
-            <td>${r.certificate_serial}</td>
-            <td style="width:90px;"></td>
+            <td style="font-family:monospace;">${r.certificate_serial}</td>
+            <td style="width:95px;"></td>
           </tr>`
         )
         .join('');
@@ -591,36 +592,113 @@ export function App() {
         <html lang="ar" dir="rtl">
         <head>
           <meta charset="UTF-8" />
-          <title>كشف الحضور والدرجات - ${course.title}</title>
+          <title>كشف الحضور والتقييم الرسمي - ${course.title}</title>
           <style>
-            body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 24px; color: #0f172a; }
-            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e3a8a; padding-bottom: 14px; margin-bottom: 18px; }
-            .header h1 { margin: 0; font-size: 18px; color: #1e3a8a; }
-            .header p { margin: 3px 0 0; font-size: 13px; color: #334155; }
-            .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 18px; font-size: 13px; }
+            @page { size: A4 landscape; margin: 12mm; }
+            body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 18px; color: #0f172a; background: #fff; }
+            .official-banner {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+              color: #ffffff;
+              padding: 16px 24px;
+              border-radius: 14px;
+              border-bottom: 4px solid #f59e0b;
+              margin-bottom: 14px;
+            }
+            .logo-box {
+              background: #ffffff;
+              padding: 6px;
+              border-radius: 12px;
+              width: 74px;
+              height: 74px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            }
+            .logo-box img { width: 66px; height: 66px; object-fit: contain; }
+            .banner-center { text-align: center; flex: 1; padding: 0 16px; }
+            .banner-center .republic { font-size: 12px; color: #fbbf24; font-weight: bold; margin-bottom: 4px; }
+            .banner-center h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
+            .banner-center h2 { margin: 4px 0 0; font-size: 14px; color: #bfdbfe; font-weight: 700; }
+            .doc-title-bar {
+              text-align: center;
+              background: #eff6ff;
+              border: 1px solid #bfdbfe;
+              color: #1e3a8a;
+              font-weight: 800;
+              font-size: 15px;
+              padding: 8px;
+              border-radius: 10px;
+              margin-bottom: 12px;
+            }
+            .meta {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 8px 14px;
+              background: #f8fafc;
+              border: 1px solid #cbd5e1;
+              border-radius: 10px;
+              padding: 12px 16px;
+              margin-bottom: 14px;
+              font-size: 13px;
+            }
             table { width: 100%; border-collapse: collapse; font-size: 12px; }
             th, td { border: 1px solid #94a3b8; padding: 8px 6px; text-align: center; }
-            th { background: #1e3a8a; color: #ffffff; font-weight: bold; }
+            th { background: #0f172a; color: #ffffff; font-weight: bold; font-size: 12.5px; }
             tr:nth-child(even) { background: #f8fafc; }
-            .footer { margin-top: 28px; display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; }
-            @media print { button { display: none; } }
+            .footer {
+              margin-top: 26px;
+              padding-top: 14px;
+              border-top: 2px dashed #cbd5e1;
+              display: flex;
+              justify-content: space-between;
+              font-size: 13.5px;
+              font-weight: bold;
+              color: #0f172a;
+            }
+            .print-btn {
+              display: block;
+              margin: 0 auto 14px;
+              padding: 9px 22px;
+              background: #1e3a8a;
+              color: #fff;
+              border: none;
+              border-radius: 10px;
+              cursor: pointer;
+              font-weight: bold;
+              font-size: 13px;
+            }
+            @media print { .print-btn { display: none; } body { padding: 0; } }
           </style>
         </head>
         <body>
-          <div class="header">
-            <div>
-              <h1>جامعة إقليم سبأ ? كلية تكنولوجيا المعلومات وعلوم الحاسوب</h1>
-              <p>الجمعية العلمية ? كشف الحضور والتقييم الرسمي</p>
+          <button class="print-btn" onclick="window.print()">طباعة الكشف / حفظ كملف PDF رسمي</button>
+          <div class="official-banner">
+            <div class="logo-box">
+              <img src="${origin}/images/university_logo.jpg" alt="شعار جامعة إقليم سبأ" />
             </div>
-            <button onclick="window.print()" style="padding:8px 16px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:bold;">طباعة / حفظ PDF</button>
+            <div class="banner-center">
+              <div class="republic">الجمهورية اليمنية — وزارة التعليم العالي والبحث العلمي</div>
+              <h1>جامعة إقليم سبأ — كلية تكنولوجيا المعلومات وعلوم الحاسوب</h1>
+              <h2>الجمعية العلمية — وحدة التدريب والأنشطة الأكاديمية</h2>
+            </div>
+            <div class="logo-box">
+              <img src="${origin}/images/society_logo.png" alt="شعار الجمعية العلمية" />
+            </div>
           </div>
+
+          <div class="doc-title-bar">كشف الحضور والاجتياز الرسمي للدورة التدريبية</div>
+
           <div class="meta">
-            <div><strong>الدورة:</strong> ${course.title}</div>
-            <div><strong>المدرب:</strong> ${course.instructor}</div>
-            <div><strong>القاعة:</strong> ${course.location}</div>
+            <div><strong>عنوان الدورة:</strong> ${course.title}</div>
+            <div><strong>المدرب / المحاضر:</strong> ${course.instructor}</div>
+            <div><strong>مكان الانعقاد:</strong> ${course.location}</div>
             <div><strong>تاريخ البداية:</strong> ${course.start_date}</div>
             <div><strong>تاريخ النهاية:</strong> ${course.end_date}</div>
-            <div><strong>عدد المسجلين:</strong> ${rows.length}</div>
+            <div><strong>إجمالي المسجلين:</strong> ${rows.length} طالب / طالبة</div>
           </div>
           <table>
             <thead>
@@ -638,10 +716,10 @@ export function App() {
             <tbody>${tableRows}</tbody>
           </table>
           <div class="footer">
-            <div>توقيع مدرب الدورة: ..............................</div>
-            <div>اعتماد المسؤول العلمي: م. قصي العصيمي</div>
+            <div>توقيع مدرب الدورة: ....................................</div>
+            <div>اعتماد المسؤول العلمي بالجمعية: م. قصي العصيمي</div>
           </div>
-          <script>window.onload = function() { setTimeout(function(){ window.print(); }, 300); };</script>
+          <script>window.onload = function() { setTimeout(function(){ window.print(); }, 400); };</script>
         </body>
         </html>
       `);
