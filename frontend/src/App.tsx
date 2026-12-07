@@ -505,6 +505,153 @@ export function App() {
     }
   };
 
+  const handleExportCourseExcel = async (courseId: number, courseTitle: string) => {
+    try {
+      const res = await api.get(`/courses/${courseId}/export_roster/`);
+      const rows = res.data?.rows || [];
+      if (rows.length === 0) {
+        alert('لا يوجد طلاب مسجلون في هذه الدورة حتى الآن.');
+        return;
+      }
+      const headers = [
+        'م',
+        'الاسم الكامل',
+        'الرقم الجامعي',
+        'القسم',
+        'المستوى',
+        'رقم الهاتف',
+        'البريد الإلكتروني',
+        'حالة التسجيل',
+        'الحضور والاجتياز',
+        'الرقم التسلسلي للشهادة',
+        'تاريخ التسجيل',
+      ];
+      const csvLines = [
+        headers.join(','),
+        ...rows.map((r: any) =>
+          [
+            r.index,
+            `"${String(r.full_name).replace(/"/g, '""')}"`,
+            `"${r.university_id}"`,
+            `"${r.department}"`,
+            r.academic_level,
+            `"${r.phone}"`,
+            `"${r.email}"`,
+            `"${r.status}"`,
+            `"${r.attended}"`,
+            `"${r.certificate_serial}"`,
+            `"${r.registered_at}"`,
+          ].join(',')
+        ),
+      ];
+      const blob = new Blob(['﻿' + csvLines.join('
+')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `???_${courseTitle.replace(/\s+/g, '_')}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err: any) {
+      alert(`تعذر تصدير الملف: ${err?.response?.data?.detail || err?.message}`);
+    }
+  };
+
+  const handleExportCoursePDF = async (courseId: number) => {
+    try {
+      const res = await api.get(`/courses/${courseId}/export_roster/`);
+      const course = res.data?.course;
+      const rows = res.data?.rows || [];
+      if (rows.length === 0) {
+        alert('لا يوجد طلاب مسجلون في هذه الدورة حتى الآن.');
+        return;
+      }
+      const win = window.open('', '_blank', 'width=1000,height=750');
+      if (!win) {
+        alert('يرجى السماح بالنوافذ المنبثقة لعرض كشف الطباعة.');
+        return;
+      }
+      const tableRows = rows
+        .map(
+          (r: any) => `
+          <tr>
+            <td>${r.index}</td>
+            <td style="text-align:right;font-weight:bold;">${r.full_name}</td>
+            <td>${r.university_id}</td>
+            <td>${r.department} - م${r.academic_level}</td>
+            <td>${r.status}</td>
+            <td>${r.attended}</td>
+            <td>${r.certificate_serial}</td>
+            <td style="width:90px;"></td>
+          </tr>`
+        )
+        .join('');
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>كشف الحضور والدرجات - ${course.title}</title>
+          <style>
+            body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 24px; color: #0f172a; }
+            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e3a8a; padding-bottom: 14px; margin-bottom: 18px; }
+            .header h1 { margin: 0; font-size: 18px; color: #1e3a8a; }
+            .header p { margin: 3px 0 0; font-size: 13px; color: #334155; }
+            .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 18px; font-size: 13px; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th, td { border: 1px solid #94a3b8; padding: 8px 6px; text-align: center; }
+            th { background: #1e3a8a; color: #ffffff; font-weight: bold; }
+            tr:nth-child(even) { background: #f8fafc; }
+            .footer { margin-top: 28px; display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; }
+            @media print { button { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div>
+              <h1>جامعة إقليم سبأ ? كلية تكنولوجيا المعلومات وعلوم الحاسوب</h1>
+              <p>الجمعية العلمية ? كشف الحضور والتقييم الرسمي</p>
+            </div>
+            <button onclick="window.print()" style="padding:8px 16px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:bold;">طباعة / حفظ PDF</button>
+          </div>
+          <div class="meta">
+            <div><strong>الدورة:</strong> ${course.title}</div>
+            <div><strong>المدرب:</strong> ${course.instructor}</div>
+            <div><strong>القاعة:</strong> ${course.location}</div>
+            <div><strong>تاريخ البداية:</strong> ${course.start_date}</div>
+            <div><strong>تاريخ النهاية:</strong> ${course.end_date}</div>
+            <div><strong>عدد المسجلين:</strong> ${rows.length}</div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>م</th>
+                <th>اسم الطالب الرباعي</th>
+                <th>الرقم الجامعي</th>
+                <th>التخصص والمستوى</th>
+                <th>حالة القبول</th>
+                <th>الحضور / الاجتياز</th>
+                <th>رقم الشهادة</th>
+                <th>التوقيع</th>
+              </tr>
+            </thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+          <div class="footer">
+            <div>توقيع مدرب الدورة: ..............................</div>
+            <div>اعتماد المسؤول العلمي: م. قصي العصيمي</div>
+          </div>
+          <script>window.onload = function() { setTimeout(function(){ window.print(); }, 300); };</script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    } catch (err: any) {
+      alert(`تعذر تجهيز كشف PDF: ${err?.response?.data?.detail || err?.message}`);
+    }
+  };
+
   const handleDeleteCourse = async (courseId: number, title: string) => {
     if (!window.confirm(`هل أنت متأكد من حذف الدورة "${title}" نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`)) return;
     try {
@@ -1284,6 +1431,8 @@ export function App() {
                           </span>
                         </td>
                         <td className="py-3 px-3 flex items-center justify-end gap-1.5">
+                          <button type="button" onClick={() => handleExportCourseExcel(c.id, c.title)} className="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold transition">Excel</button>
+                          <button type="button" onClick={() => handleExportCoursePDF(c.id)} className="px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white font-bold transition">كشف PDF</button>
                           <button type="button" onClick={() => setEditingCourse(c)} className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold">تعديل</button>
                           <button type="button" onClick={() => handleToggleCourseStatus(c)} className="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">
                             {c.status === 'open' ? 'إغلاق' : 'فتح'}
