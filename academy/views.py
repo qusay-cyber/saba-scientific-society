@@ -131,7 +131,7 @@ class EnrollmentViewSet(viewsets.ModelViewSet):
             enrollment.save()
 
             if decision == Enrollment.Status.APPROVED:
-                notify_enrollment_approved(enrollment)
+                email_sent, email_msg = notify_enrollment_approved(enrollment)
 
             if enrollment.student.telegram_chat_id:
                 if decision == Enrollment.Status.APPROVED:
@@ -163,7 +163,7 @@ class EnrollmentViewSet(viewsets.ModelViewSet):
 
         cert, created = Certificate.objects.get_or_create(enrollment=enrollment)
         generate_certificate_assets(cert)
-        notify_certificate_issued(cert)
+        cert_email_sent, cert_email_msg = notify_certificate_issued(cert)
 
         if enrollment.student.telegram_chat_id and cert.pdf_file:
             send_telegram_document(
