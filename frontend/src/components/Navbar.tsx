@@ -1,7 +1,7 @@
-﻿import React from 'react';
-import { Globe, LogIn, LogOut, LayoutDashboard, Shield } from 'lucide-react';
+﻿import React, { useState } from 'react';
+import { Globe, LogIn, LogOut, LayoutDashboard, Shield, Bell, CheckCheck } from 'lucide-react';
 import { Lang, translations } from '../i18n';
-import { UserProfile } from '../api/client';
+import { UserProfile, AppNotification } from '../api/client';
 
 interface NavbarProps {
   lang: Lang;
@@ -11,6 +11,9 @@ interface NavbarProps {
   user: UserProfile | null;
   onOpenAuth: () => void;
   onLogout: () => void;
+  notifications?: AppNotification[];
+  onMarkNotifRead?: (id: number, linkTab?: string) => void;
+  onMarkAllNotifsRead?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -21,8 +24,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   user,
   onOpenAuth,
   onLogout,
+  notifications = [],
+  onMarkNotifRead,
+  onMarkAllNotifsRead,
 }) => {
   const t = translations[lang];
+  const [notifOpen, setNotifOpen] = useState(false);
+  const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   const navItems = [
     { key: 'home', label: t.nav.home },
@@ -94,6 +102,70 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {user ? (
             <>
+              <div className="relative">
+                <button
+                  onClick={() => setNotifOpen(!notifOpen)}
+                  title="الإشعارات"
+                  className="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white transition"
+                >
+                  <Bell className="w-4 h-4" />
+                  {unreadCount > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow">
+                      {unreadCount}
+                    </span>
+                  )}
+                </button>
+
+                {notifOpen && (
+                  <div className="absolute left-0 mt-2 w-80 sm:w-96 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50">
+                    <div className="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                      <span className="font-extrabold text-xs text-slate-800">
+                        الإشعارات ({unreadCount} غير مقروء)
+                      </span>
+                      {unreadCount > 0 && onMarkAllNotifsRead && (
+                        <button
+                          onClick={onMarkAllNotifsRead}
+                          className="flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800"
+                        >
+                          <CheckCheck className="w-3.5 h-3.5" />
+                          <span>تحديد الكل كمقروء</span>
+                        </button>
+                      )}
+                    </div>
+                    <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                      {notifications.length === 0 ? (
+                        <div className="p-6 text-center text-xs text-slate-400">
+                          لا توجد إشعارات حالياً
+                        </div>
+                      ) : (
+                        notifications.map((n) => (
+                          <div
+                            key={n.id}
+                            onClick={() => {
+                              setNotifOpen(false);
+                              onMarkNotifRead?.(n.id, n.link_tab);
+                            }}
+                            className={`p-3.5 cursor-pointer transition hover:bg-slate-50 ${
+                              !n.is_read ? 'bg-blue-50/60' : ''
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <h5 className="font-bold text-xs text-slate-900">{n.title}</h5>
+                              {!n.is_read && (
+                                <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0 mt-1" />
+                              )}
+                            </div>
+                            <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
+                              {n.message}
+                            </p>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <button
                 onClick={() => setActiveTab('dashboard')}
                 className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 sm:px-4 py-2 rounded-xl text-xs font-bold shadow transition whitespace-nowrap"

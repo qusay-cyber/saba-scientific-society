@@ -5,7 +5,8 @@ import {
   ShieldCheck, Trophy, Sparkles, Filter, Target, Eye, Compass,
   GraduationCap, Rocket, HeartHandshake, Star, Download, Phone, FileSpreadsheet
 } from 'lucide-react';
-import { api, UserProfile, Course, Enrollment, Announcement, LeadershipMember } from './api/client';
+import { api, UserProfile,
+  AppNotification, Course, Enrollment, Announcement, LeadershipMember } from './api/client';
 import { Navbar } from './components/Navbar';
 import { Lang, translations } from './i18n';
 
@@ -157,6 +158,36 @@ export function App() {
     }
   };
 
+  const [notifications, setNotifications] = useState<AppNotification[]>([]);
+
+  const fetchNotifications = async () => {
+    try {
+      const res = await api.get('/notifications/');
+      setNotifications(Array.isArray(res.data) ? res.data : res.data?.results || []);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleMarkNotifRead = async (id: number, linkTab?: string) => {
+    try {
+      await api.post(`/notifications/${id}/mark_read/`);
+      setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, is_read: true } : n)));
+    } catch {
+      // ignore
+    }
+    if (linkTab) setActiveTab(linkTab);
+  };
+
+  const handleMarkAllNotifsRead = async () => {
+    try {
+      await api.post('/notifications/mark_all_read/');
+      setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+    } catch {
+      // ignore
+    }
+  };
+
   const [adminUsers, setAdminUsers] = useState<UserProfile[]>([]);
   const [editingCourse, setEditingCourse] = useState<Course | null>(null);
 
@@ -172,6 +203,7 @@ export function App() {
   useEffect(() => {
     const onSessionExpired = () => {
       setUser(null);
+      fetchNotifications();
       setMyEnrollments([]);
       setEnrollModalCourse(null);
       setAuthError('انتهت صلاحية جلستك، يرجى تسجيل الدخول مجدداً للمتابعة.');
@@ -525,7 +557,8 @@ export function App() {
     }
   };
 
-  const handleUpdateUserRole = async (targetUser: UserProfile, newRole: string) => {
+  const handleUpdateUserRole = async (targetUser: UserProfile,
+  AppNotification, newRole: string) => {
     try {
       await api.patch(`/users/${targetUser.id}/`, {
         role: newRole,
@@ -654,6 +687,9 @@ export function App() {
         user={user}
         onOpenAuth={() => setAuthOpen(true)}
         onLogout={handleLogout}
+        notifications={notifications}
+        onMarkNotifRead={handleMarkNotifRead}
+        onMarkAllNotifsRead={handleMarkAllNotifsRead}
       />
 
       {/* ==================== HOME TAB ==================== */}

@@ -161,3 +161,14 @@ export interface UserProfile {
   is_committee: boolean;
   telegram_chat_id: string | null;
 }
+
+
+export interface AppNotification {
+  id: number;
+  title: string;
+  message: string;
+  notif_type: string;
+  link_tab: string;
+  is_read: boolean;
+  created_at: string;
+}
