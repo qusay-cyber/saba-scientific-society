@@ -1188,6 +1188,136 @@ export function App() {
           </div>
 
           {isAdminUser && (
+            
+            <>
+            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6 mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <h3 className="text-lg font-extrabold text-slate-900">التحكم المطلق بالدورات المنشورة والتجريبية</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">تعديل بيانات أي دورة، إغلاقها، أو حذفها نهائياً بضغطة زر</p>
+                </div>
+                <span className="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">
+                  إجمالي الدورات: {courses.length}
+                </span>
+              </div>
+
+              {editingCourse && (
+                <form onSubmit={handleSaveEditedCourse} className="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-extrabold text-sm text-amber-900">تعديل الدورة: {editingCourse.title}</h4>
+                    <button type="button" onClick={() => setEditingCourse(null)} className="text-xs text-slate-500 hover:text-slate-800">إلغاء</button>
+                  </div>
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    <input required value={editingCourse.title} onChange={(e) => setEditingCourse({ ...editingCourse, title: e.target.value })} placeholder="عنوان الدورة" className="border rounded-xl px-3 py-2 text-xs bg-white" />
+                    <input required value={editingCourse.instructor} onChange={(e) => setEditingCourse({ ...editingCourse, instructor: e.target.value })} placeholder="المدرب" className="border rounded-xl px-3 py-2 text-xs bg-white" />
+                    <input required value={editingCourse.location} onChange={(e) => setEditingCourse({ ...editingCourse, location: e.target.value })} placeholder="القاعة" className="border rounded-xl px-3 py-2 text-xs bg-white" />
+                  </div>
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    <input type="number" min={1} value={editingCourse.max_seats} onChange={(e) => setEditingCourse({ ...editingCourse, max_seats: Number(e.target.value) })} placeholder="المقاعد" className="border rounded-xl px-3 py-2 text-xs bg-white" />
+                    <select value={editingCourse.status} onChange={(e) => setEditingCourse({ ...editingCourse, status: e.target.value as any })} className="border rounded-xl px-3 py-2 text-xs bg-white">
+                      <option value="open">مفتوحة للتسجيل</option>
+                      <option value="closed">مغلقة</option>
+                      <option value="completed">مكتملة</option>
+                    </select>
+                    <button type="submit" className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl py-2 px-4">حفظ التعديلات</button>
+                  </div>
+                  <textarea rows={2} value={editingCourse.description} onChange={(e) => setEditingCourse({ ...editingCourse, description: e.target.value })} placeholder="الوصف" className="w-full border rounded-xl px-3 py-2 text-xs bg-white" />
+                </form>
+              )}
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-right text-xs">
+                  <thead>
+                    <tr className="bg-slate-50 text-slate-600 border-b">
+                      <th className="py-3 px-3">عنوان الدورة</th>
+                      <th className="py-3 px-3">المدرب / القاعة</th>
+                      <th className="py-3 px-3">المقاعد</th>
+                      <th className="py-3 px-3">الحالة</th>
+                      <th className="py-3 px-3 text-left">إجراءات التحكم</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {courses.map((c) => (
+                      <tr key={c.id} className="hover:bg-slate-50/70">
+                        <td className="py-3 px-3 font-bold text-slate-900">{c.title}</td>
+                        <td className="py-3 px-3 text-slate-600">{c.instructor} - {c.location}</td>
+                        <td className="py-3 px-3">{c.approved_count} / {c.max_seats}</td>
+                        <td className="py-3 px-3">
+                          <span className={`px-2 py-0.5 rounded-full font-bold ${c.status === 'open' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'}`}>
+                            {c.status === 'open' ? 'مفتوحة' : c.status === 'closed' ? 'مغلقة' : 'مكتملة'}
+                          </span>
+                        </td>
+                        <td className="py-3 px-3 flex items-center justify-end gap-1.5">
+                          <button type="button" onClick={() => setEditingCourse(c)} className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold">تعديل</button>
+                          <button type="button" onClick={() => handleToggleCourseStatus(c)} className="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">
+                            {c.status === 'open' ? 'إغلاق' : 'فتح'}
+                          </button>
+                          <button type="button" onClick={() => handleDeleteCourse(c.id, c.title)} className="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold transition">
+                            حذف نهائي
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {achievements.length > 0 && (
+                <div className="pt-4 border-t border-slate-100">
+                  <h4 className="text-sm font-extrabold text-slate-800 mb-3">إدارة سجل الإنجازات والأرشيف ({achievements.length})</h4>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {achievements.map((ach: any) => (
+                      <div key={ach.id} className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
+                        <span className="font-bold text-slate-800 truncate">{ach.title}</span>
+                        <button type="button" onClick={() => handleDeleteAchievement(ach.id, ach.title)} className="shrink-0 px-2 py-1 rounded-lg bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold transition">
+                          حذف
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {adminUsers.length > 0 && (
+                <div className="pt-4 border-t border-slate-100">
+                  <h4 className="text-sm font-extrabold text-slate-800 mb-3">إدارة صلاحيات الأعضاء والمشرفين ({adminUsers.length})</h4>
+                  <div className="overflow-x-auto max-h-72">
+                    <table className="w-full text-right text-xs">
+                      <thead>
+                        <tr className="bg-slate-50 text-slate-600 border-b">
+                          <th className="py-2.5 px-3">الاسم</th>
+                          <th className="py-2.5 px-3">الرقم الجامعي / البريد</th>
+                          <th className="py-2.5 px-3">الصلاحية الحالية</th>
+                          <th className="py-2.5 px-3 text-left">تغيير الصلاحية</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {adminUsers.map((u) => (
+                          <tr key={u.id}>
+                            <td className="py-2.5 px-3 font-bold text-slate-900">{u.full_name}</td>
+                            <td className="py-2.5 px-3 text-slate-500">{u.university_id} - {u.email || 'بدون بريد'}</td>
+                            <td className="py-2.5 px-3 font-bold text-blue-700">{u.role}</td>
+                            <td className="py-2.5 px-3 text-left">
+                              <select
+                                value={u.role}
+                                onChange={(e) => handleUpdateUserRole(u, e.target.value)}
+                                className="border rounded-lg px-2.5 py-1 text-xs bg-white font-bold"
+                              >
+                                <option value="student">طالب (Student)</option>
+                                <option value="member">عضو جمعية (Member)</option>
+                                <option value="committee">مشرف لجنة (Committee)</option>
+                                <option value="admin">مدير إداري (Admin)</option>
+                              </select>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </div>
+
             <div className="grid lg:grid-cols-2 gap-8">
               <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
                 <h3 className="text-lg font-extrabold mb-4 flex items-center gap-2 text-blue-950">
@@ -1273,6 +1403,7 @@ export function App() {
                 </form>
               </div>
             </div>
+            </>
           )}
 
           {/* كشوفات الطلاب وإدارة الطلبات */}
