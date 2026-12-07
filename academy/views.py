@@ -212,3 +212,22 @@ class AchievementViewSet(viewsets.ModelViewSet):
         if self.action in ['list', 'retrieve']:
             return [permissions.AllowAny()]
         return [permissions.IsAdminUser()]
+
+from django.contrib.auth import get_user_model
+from rest_framework import serializers as drf_serializers
+
+class AdminUserManageSerializer(drf_serializers.ModelSerializer):
+    is_committee = drf_serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = get_user_model()
+        fields = [
+            'id', 'university_id', 'email', 'full_name', 'phone',
+            'department', 'academic_level', 'role', 'is_member_approved', 'is_committee'
+        ]
+
+
+class UserManagementViewSet(viewsets.ModelViewSet):
+    queryset = get_user_model().objects.all().order_by('-id')
+    serializer_class = AdminUserManageSerializer
+    permission_classes = [IsCommitteeAdmin]

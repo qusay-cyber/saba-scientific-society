@@ -8,7 +8,7 @@ from accounts.views import LeadershipMemberViewSet
 from academy.views import (
     CourseViewSet, EnrollmentViewSet, AnnouncementViewSet,
     StudentRegisterView, MeProfileView, PublicCertificateVerifyView,
-    AchievementViewSet
+    AchievementViewSet, UserManagementViewSet
 )
 from academy.telegram_webhook import telegram_webhook
 from academy.media_and_tg import generate_telegram_token_view, serve_media_with_cert_recovery
