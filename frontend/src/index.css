@@ -5,3 +5,21 @@
     font-family: 'Cairo', sans-serif;
   }
 }
+
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes marqueeRtl {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(50%); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+.animate-fade-slide { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-marquee-rtl { display: flex; width: max-content; animation: marqueeRtl 28s linear infinite; }
+.animate-marquee-rtl:hover { animation-play-state: paused; }

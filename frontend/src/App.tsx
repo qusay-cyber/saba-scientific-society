@@ -8,6 +8,7 @@ import {
 import { api, UserProfile,
   AppNotification, Course, Enrollment, Announcement, LeadershipMember } from './api/client';
 import { Navbar } from './components/Navbar';
+import { InstitutionalIdentity } from './components/InstitutionalIdentity';
 import { Lang, translations } from './i18n';
 
 export interface Achievement {
@@ -1492,7 +1493,9 @@ export function App() {
             )}
           </div>
         </section>
-      )}
+      
+            <InstitutionalIdentity />
+          )}
 
       {/* ==================== COURSES TAB ==================== */}
       {activeTab === 'courses' && (
