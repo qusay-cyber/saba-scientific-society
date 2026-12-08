@@ -129,6 +129,7 @@ class CourseViewSet(viewsets.ModelViewSet):
                 'registered_at': enr.registered_at.strftime('%Y-%m-%d %H:%M'),
             })
 
+        log_audit(request, '????? ??? ???? (JSON/PDF)', f"{course.title} ({len(rows)} ????)")
         return Response({
             'course': {
                 'id': course.id,
