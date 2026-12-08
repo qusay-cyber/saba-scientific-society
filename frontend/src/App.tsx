@@ -505,54 +505,116 @@ export function App() {
     }
   };
 
+  const buildStyledExcelBlob = (courseInfo: any, rows: any[]) => {
+    const trs = rows
+      .map(
+        (r: any, idx: number) => `
+        <tr style="background-color:${idx % 2 === 1 ? '#f8fafc' : '#ffffff'};">
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;">${r.index ?? idx + 1}</td>
+          <td style="border:1px solid #94a3b8;text-align:right;font-weight:bold;padding:6px;">${r.full_name}</td>
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;mso-number-format:'\\@';">${r.university_id}</td>
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;">${r.department}</td>
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;">${r.academic_level}</td>
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;mso-number-format:'\\@';">${r.phone || ''}</td>
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;">${r.email || ''}</td>
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;">${r.status}</td>
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;">${r.attended}</td>
+          <td style="border:1px solid #94a3b8;text-align:center;padding:6px;mso-number-format:'\\@';">${r.certificate_serial || '?'}</td>
+        </tr>`
+      )
+      .join('');
+
+    const html = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office"
+            xmlns:x="urn:schemas-microsoft-com:office:excel"
+            xmlns="http://www.w3.org/TR/REC-html40" dir="rtl">
+      <head>
+        <meta charset="UTF-8" />
+        <!--[if gte mso 9]>
+        <xml>
+          <x:ExcelWorkbook>
+            <x:ExcelWorksheets>
+              <x:ExcelWorksheet>
+                <x:Name>??? ??????</x:Name>
+                <x:WorksheetOptions>
+                  <x:DisplayRightToLeft/>
+                </x:WorksheetOptions>
+              </x:ExcelWorksheet>
+            </x:ExcelWorksheets>
+          </x:ExcelWorkbook>
+        </xml>
+        <![endif]-->
+        <style>
+          body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; direction: rtl; }
+          table { border-collapse: collapse; width: 100%; }
+        </style>
+      </head>
+      <body>
+        <table>
+          <tr>
+            <td colspan="10" style="background-color:#0f172a;color:#fbbf24;font-size:12pt;font-weight:bold;text-align:center;padding:8px;border:1px solid #0f172a;">
+              ????????? ??????? ? ????? ??????? ?????? ?????? ??????
+            </td>
+          </tr>
+          <tr>
+            <td colspan="10" style="background-color:#0f172a;color:#ffffff;font-size:15pt;font-weight:bold;text-align:center;padding:10px;border:1px solid #0f172a;">
+              ????? ????? ??? ? ???? ????????? ????????? ????? ???????
+            </td>
+          </tr>
+          <tr>
+            <td colspan="10" style="background-color:#1e3a8a;color:#bfdbfe;font-size:12pt;font-weight:bold;text-align:center;padding:8px;border:1px solid #1e3a8a;">
+              ??????? ??????? ? ???? ??????? ???????? ??????????
+            </td>
+          </tr>
+          <tr>
+            <td colspan="10" style="background-color:#eff6ff;color:#1e3a8a;font-size:11pt;font-weight:bold;text-align:center;padding:8px;border:1px solid #94a3b8;">
+              ??? ???????? ??????? ??????: ${courseInfo.title} | ??????: ${courseInfo.instructor} | ??????: ${courseInfo.location}
+            </td>
+          </tr>
+          <tr><td colspan="10" style="height:8px;"></td></tr>
+          <tr>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:45px;">?</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:220px;">????? ???????</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:110px;">????? ???????</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:140px;">?????? / ?????</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:90px;">???????</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:120px;">??? ????????</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:180px;">?????? ??????????</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:100px;">???? ??????</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:115px;">?????? / ???????</th>
+            <th style="background-color:#1e3a8a;color:#ffffff;border:1px solid #0f172a;padding:8px;width:165px;">????? ???????? ???????</th>
+          </tr>
+          ${trs}
+          <tr><td colspan="10" style="height:12px;"></td></tr>
+          <tr>
+            <td colspan="5" style="font-weight:bold;text-align:right;padding:8px;">????? ???? ??????: ........................................</td>
+            <td colspan="5" style="font-weight:bold;text-align:left;color:#1e3a8a;padding:8px;">?????? ??????? ?????? ????????: ?. ??? ???????</td>
+          </tr>
+        </table>
+      </body>
+      </html>
+    `;
+    return new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+  };
+
   const handleExportCourseExcel = async (courseId: number, courseTitle: string) => {
     try {
       const res = await api.get(`/courses/${courseId}/export_roster/`);
+      const course = res.data?.course || { title: courseTitle, instructor: '?', location: '?' };
       const rows = res.data?.rows || [];
       if (rows.length === 0) {
-        alert('لا يوجد طلاب مسجلون في هذه الدورة حتى الآن.');
+        alert('?? ???? ???? ?????? ?? ??? ?????? ??? ????.');
         return;
       }
-      const headers = [
-        'م',
-        'الاسم الكامل',
-        'الرقم الجامعي',
-        'القسم',
-        'المستوى',
-        'رقم الهاتف',
-        'البريد الإلكتروني',
-        'حالة التسجيل',
-        'الحضور والاجتياز',
-        'الرقم التسلسلي للشهادة',
-        'تاريخ التسجيل',
-      ];
-      const csvLines = [
-        headers.join(','),
-        ...rows.map((r: any) =>
-          [
-            r.index,
-            `"${String(r.full_name).replace(/"/g, '""')}"`,
-            `"${r.university_id}"`,
-            `"${r.department}"`,
-            r.academic_level,
-            `"${r.phone}"`,
-            `"${r.email}"`,
-            `"${r.status}"`,
-            `"${r.attended}"`,
-            `"${r.certificate_serial}"`,
-            `"${r.registered_at}"`,
-          ].join(',')
-        ),
-      ];
-      const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = buildStyledExcelBlob(course, rows);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `???_${courseTitle.replace(/\s+/g, '_')}.csv`;
+      a.download = `???_${courseTitle.replace(/\s+/g, '_')}.xls`;
       a.click();
       URL.revokeObjectURL(url);
     } catch (err: any) {
-      alert(`تعذر تصدير الملف: ${err?.response?.data?.detail || err?.message}`);
+      alert(`???? ????? ??? Excel: ${err?.response?.data?.detail || err?.message}`);
     }
   };
 
