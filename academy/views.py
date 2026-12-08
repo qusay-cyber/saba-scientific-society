@@ -155,6 +155,56 @@ class EnrollmentViewSet(viewsets.ModelViewSet):
             return Enrollment.objects.select_related('student', 'course').all()
         return Enrollment.objects.select_related('course').filter(student=user)
 
+    
+    @action(detail=False, methods=['get'], permission_classes=[IsAuthenticated])
+    def my_portfolio(self, request):
+        user = request.user
+        enrollments = (
+            Enrollment.objects.filter(student=user)
+            .select_related('course')
+            .order_by('-registered_at')
+        )
+        items = []
+        completed_count = 0
+        certificates_count = 0
+        for enr in enrollments:
+            cert = getattr(enr, 'certificate', None)
+            if enr.attended:
+                completed_count += 1
+            if cert and cert.is_valid:
+                certificates_count += 1
+            items.append({
+                'id': enr.id,
+                'course_title': enr.course.title,
+                'instructor': enr.course.instructor,
+                'location': enr.course.location,
+                'start_date': enr.course.start_date.strftime('%Y-%m-%d'),
+                'end_date': enr.course.end_date.strftime('%Y-%m-%d'),
+                'status': enr.status,
+                'status_display': enr.get_status_display(),
+                'attended': enr.attended,
+                'certificate_serial': cert.serial_number if (cert and cert.is_valid) else None,
+                'issued_at': cert.issued_at.strftime('%Y-%m-%d') if (cert and cert.is_valid) else None,
+            })
+
+        return Response({
+            'student': {
+                'full_name': user.full_name,
+                'university_id': user.university_id,
+                'department': user.department,
+                'academic_level': user.academic_level,
+                'email': user.email,
+                'phone': user.phone,
+                'role': user.role,
+            },
+            'stats': {
+                'total_enrollments': len(items),
+                'completed_courses': completed_count,
+                'issued_certificates': certificates_count,
+            },
+            'records': items,
+        })
+
     @action(detail=True, methods=['post'], permission_classes=[IsCommitteeAdmin])
     def review(self, request, pk=None):
         with transaction.atomic():
