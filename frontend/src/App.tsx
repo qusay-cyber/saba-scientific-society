@@ -1099,7 +1099,6 @@ export function App() {
       {/* ==================== HOME TAB ==================== */}
       {activeTab === 'home' && (
         <main>
-          <>
           <section className="relative overflow-hidden bg-gradient-to-bl from-[#040914] via-[#0A1936] to-[#060E20] text-white pt-20 pb-28 px-4 border-b border-amber-500/20">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.12),transparent_45%)] pointer-events-none" />
             <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center relative z-10">
@@ -1310,6 +1309,9 @@ export function App() {
               ))}
             </div>
           </section>
+          <div className="max-w-7xl mx-auto px-4 pb-12">
+            <InstitutionalIdentity />
+          </div>
         </main>
       )}
 
