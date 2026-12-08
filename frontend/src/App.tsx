@@ -1496,10 +1496,7 @@ export function App() {
             )}
           </div>
         </section>
-      
-            <InstitutionalIdentity />
-          
-        </>)}
+          )}
 
       {/* ==================== COURSES TAB ==================== */}
       {activeTab === 'courses' && (
