@@ -1187,74 +1187,8 @@ export function App() {
             </div>
           </section>
 
-          <section className="max-w-7xl mx-auto pt-20 pb-12 px-4">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="inline-flex items-center gap-1.5 bg-blue-100 text-blue-800 px-3.5 py-1 rounded-full text-xs font-extrabold mb-3">
-                <Compass className="w-3.5 h-3.5" /> الهوية المؤسسية للجمعية
-              </span>
-              <h2 className="text-3xl font-black text-slate-900">رؤيتنا، رسالتنا، وقيمنا</h2>
-              <p className="text-slate-600 text-sm sm:text-base mt-2">
-                نعمل وفق رؤية مؤسسية واضحة تجعل من الطالب محوراً للعملية التعليمية والتطوير التقني في جامعة إقليم سبأ.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-3xl p-8 shadow-lg border border-blue-900">
-                <div className="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-400 flex items-center justify-center mb-5">
-                  <Eye className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-black mb-3 text-amber-400">رؤيتنا (Our Vision)</h3>
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  الريادة والتميز الطلابي على مستوى الجامعات اليمنية في بناء جيل تقني مبدع، متسلح بالمعرفة الحديثة، وقادر على المنافسة في سوق العمل والبحث العلمي.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-3xl p-8 shadow-md border border-slate-200">
-                <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-5">
-                  <Target className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-black mb-3 text-slate-900">رسالتنا (Our Mission)</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  تمكين طلاب كلية تكنولوجيا المعلومات وعلوم الحاسوب أكاديمياً ومهارياً عبر تنفيذ الدورات النوعية، المسارات البرمجية، دعم المستجدين، ورعاية المواهب والأنشطة الطلابية.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-3xl p-8 shadow-md border border-slate-200">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-                  <Star className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-black mb-3 text-slate-900">قيمنا الجوهرية</h3>
-                <ul className="text-slate-600 text-sm space-y-2">
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> الإتقان والجودة في كل برنامج تدريبي</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> الشفافية وتكافؤ الفرص لجميع الطلاب</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> روح الفريق والعمل التطوعي المؤسسي</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <section className="bg-slate-100/80 border-y border-slate-200/80 py-16 px-4">
-            <div className="max-w-7xl mx-auto">
-              <div className="text-center max-w-2xl mx-auto mb-12">
-                <h2 className="text-3xl font-black text-slate-900">أهدافنا الاستراتيجية</h2>
-                <p className="text-slate-600 text-sm mt-2">ستة محاور رئيسية تقود خططنا السنوية لخدمة طلاب الكلية</p>
-              </div>
-
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {strategicGoals.map((goal, idx) => {
-                  const IconComponent = goal.icon;
-                  return (
-                    <div key={idx} className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition">
-                      <div className={`w-12 h-12 rounded-xl ${goal.color} flex items-center justify-center mb-4`}>
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                      <h3 className="font-extrabold text-lg text-slate-900 mb-2">{goal.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{goal.desc}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+          <section className="max-w-7xl mx-auto px-4 py-12">
+            <InstitutionalIdentity />
           </section>
 
           <section className="max-w-7xl mx-auto py-16 px-4">
@@ -2417,9 +2351,1194 @@ export function App() {
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
+export default App;
+
+          <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
+            <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+              <div className="border-l border-slate-100 last:border-none">
+                <div className="text-3xl sm:text-4xl font-black text-blue-800">{achievements.length || 21}+</div>
+                <div className="text-xs sm:text-sm font-bold text-slate-600 mt-1.5">إنجازاً ومبادرة موثقة (2024–2026)</div>
+              </div>
+              <div className="border-l border-slate-100 last:border-none">
+                <div className="text-3xl sm:text-4xl font-black text-emerald-600">{courseAchievementsCount || 12}</div>
+                <div className="text-xs sm:text-sm font-bold text-slate-600 mt-1.5">دورات تخصصية ومسارات تقوية</div>
+              </div>
+              <div className="border-l border-slate-100 last:border-none">
+                <div className="text-3xl sm:text-4xl font-black text-amber-500">5</div>
+                <div className="text-xs sm:text-sm font-bold text-slate-600 mt-1.5">أقسام أكاديمية تحت مظلة الجمعية</div>
+              </div>
+              <div>
+                <div className="text-3xl sm:text-4xl font-black text-purple-700">🏆 1st</div>
+                <div className="text-xs sm:text-sm font-bold text-slate-600 mt-1.5">بطل دوري كليات الجامعة</div>
+              </div>
+            </div>
+          </section>
+
+          <section className="max-w-7xl mx-auto px-4 py-12">
             <InstitutionalIdentity />
           </section>
+
+          <section className="max-w-7xl mx-auto py-16 px-4">
+            <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 flex items-center gap-2">
+                  <Sparkles className="w-6 h-6 text-amber-500" />
+                  <span>نماذج من حصاد الجمعية (2024–2026)</span>
+                </h2>
+                <p className="text-slate-600 text-sm mt-1">أرقام وإنجازات حقيقية على أرض الواقع تتحدث عن حجم العطاء</p>
+              </div>
+              <button
+                onClick={() => setActiveTab('achievements')}
+                className="bg-slate-900 text-white hover:bg-blue-700 px-6 py-3 rounded-xl font-bold text-sm transition shadow"
+              >
+                عرض السجل الكامل ({achievements.length}) ومصنفاً حسب السنوات ←
+              </button>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {achievements.slice(0, 6).map((item) => (
+                <div key={item.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className={`text-xs font-bold px-3 py-1 rounded-full ${
+                        item.category === 'courses'
+                          ? 'bg-blue-100 text-blue-800'
+                          : item.category === 'sports'
+                          ? 'bg-amber-100 text-amber-800'
+                          : 'bg-emerald-100 text-emerald-800'
+                      }`}>
+                        {item.category_display}
+                      </span>
+                      <span className="text-xs font-black bg-slate-900 text-amber-400 px-2.5 py-1 rounded-lg">
+                        {item.year}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-lg text-slate-900 mb-2 leading-snug">{item.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{item.description}</p>
+                  </div>
+                  <div className="pt-3 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-500">
+                    <span className="font-semibold text-slate-700">🎯 {item.target_audience}</span>
+                    {item.trainer_or_badge && (
+                      <span className="bg-slate-100 text-slate-800 px-2.5 py-1 rounded-md font-bold">
+                        {item.trainer_or_badge}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+        </main>
+      )}
+
+      {/* ==================== ACHIEVEMENTS ARCHIVE TAB ==================== */}
+      {activeTab === 'achievements' && (
+        <section className="max-w-7xl mx-auto py-12 px-4 space-y-8">
+          <div className="bg-gradient-to-l from-slate-950 via-blue-950 to-slate-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-amber-500/20">
+            <div className="max-w-3xl">
+              <span className="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3.5 py-1 rounded-full text-xs font-bold mb-3">
+                الأرشيف الرسمي الموثق • 2024 — 2026
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black mb-3">حصاد وإنجازات الجمعية العلمية</h2>
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                سجل متكامل يوثّق جهود الجمعية العلمية بكلية تكنولوجيا المعلومات وعلوم الحاسوب في التأهيل التقني، دعم التحصيل الأكاديمي، رعاية المستجدين، والتمثيل الرياضي المشرف للكلية.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold text-slate-500 flex items-center gap-1 ml-2">
+                <Filter className="w-4 h-4" /> التصنيف:
+              </span>
+              {[
+                { key: 'all', label: `الكل (${achievements.length})` },
+                { key: 'courses', label: `الدورات العلمية والتقوية (${courseAchievementsCount})` },
+                { key: 'activities', label: `الأنشطة الطلابية والمبادرات (${activityAchievementsCount})` },
+                { key: 'sports', label: `البطولات الرياضية (${sportAchievementsCount})` },
+              ].map((cat) => (
+                <button
+                  key={cat.key}
+                  onClick={() => setAchCategoryFilter(cat.key)}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+                    achCategoryFilter === cat.key
+                      ? 'bg-blue-700 text-white shadow'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-slate-500">السنة:</span>
+              {['all', '2024', '2025', '2026'].map((yr) => (
+                <button
+                  key={yr}
+                  onClick={() => setAchYearFilter(yr)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition ${
+                    achYearFilter === yr
+                      ? 'bg-amber-500 text-slate-950 shadow'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {yr === 'all' ? 'جميع السنوات' : yr}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredAchievements.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      className={`text-xs font-bold px-3 py-1 rounded-full ${
+                        item.category === 'courses'
+                          ? 'bg-blue-100 text-blue-800'
+                          : item.category === 'sports'
+                          ? 'bg-amber-100 text-amber-800'
+                          : 'bg-emerald-100 text-emerald-800'
+                      }`}
+                    >
+                      {item.category_display}
+                    </span>
+                    <span className="text-xs font-black bg-slate-900 text-amber-400 px-2.5 py-1 rounded-lg">
+                      {item.year}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-lg text-slate-900 mb-2 leading-snug">{item.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{item.description}</p>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
+                  <div className="text-slate-700 font-semibold">🎯 الفئة المستهدفة: {item.target_audience}</div>
+                  {item.trainer_or_badge && (
+                    <div className="inline-block bg-slate-100 text-slate-800 px-3 py-1 rounded-lg font-bold">
+                      {item.trainer_or_badge}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ==================== LEADERSHIP TAB ==================== */}
+      {activeTab === 'leadership' && (
+        <section className="max-w-7xl mx-auto py-12 px-4 space-y-12">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="text-3xl font-extrabold text-slate-900">{t.leadership.title}</h2>
+            <p className="text-slate-600 mt-2">{t.leadership.subtitle}</p>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-bold text-blue-950 border-r-4 border-amber-500 pr-3 mb-6">
+              {t.leadership.supremeTitle}
+            </h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {supremeMembers.map((member) => (
+                <div
+                  key={member.id}
+                  className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex items-start gap-4"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-blue-950 text-amber-400 flex items-center justify-center font-extrabold text-lg shrink-0">
+                    {member.full_name.charAt(0)}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900 text-base">{member.full_name}</h4>
+                    <p className="text-sm text-blue-700 font-medium mt-1">{member.role_title}</p>
+                    <span className="inline-block mt-2 text-xs bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                      {member.department_display}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+              <h3 className="text-xl font-bold text-blue-950 border-r-4 border-blue-600 pr-3">
+                {t.leadership.deptTitle}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(['all', 'cyber', 'ai', 'cs', 'it', 'is'] as const).map((deptKey) => (
+                  <button
+                    key={deptKey}
+                    onClick={() => setSelectedDeptFilter(deptKey)}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                      selectedDeptFilter === deptKey
+                        ? 'bg-blue-700 text-white'
+                        : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                    }`}
+                  >
+                    {deptKey === 'all' ? t.leadership.filterAll : t.departments[deptKey]}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {deptMembers.length === 0 ? (
+              <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">
+                سيتم إضافة قوائم أعضاء اللجان في هذا القسم قريباً.
+              </div>
+            ) : (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {deptMembers.map((member) => (
+                  <div
+                    key={member.id}
+                    className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-slate-100 text-blue-900 flex items-center justify-center font-bold shrink-0">
+                      {member.full_name.charAt(0)}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900">{member.full_name}</h4>
+                      <p className="text-sm text-slate-600 mt-0.5">{member.role_title}</p>
+                      <span className="inline-block mt-2 text-xs bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">
+                        {member.department_display}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+          )}
+
+      {/* ==================== COURSES TAB ==================== */}
+      {activeTab === 'courses' && (
+        <section className="max-w-7xl mx-auto py-12 px-4">
+          <div className="mb-8">
+            <h2 className="text-3xl font-extrabold">{t.courses.title}</h2>
+            <p className="text-sm text-slate-600 mt-1">اختر الدورة المناسبة وقم بتعبئة استمارة القيد الرسمية ليتم مراجعة طلبك واعتماده</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {courses.map((course) => (
+              <div key={course.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-800">
+                    {course.status === 'open' ? t.courses.open : t.courses.closed}
+                  </span>
+                  <h3 className="text-xl font-bold mt-3 mb-2">{course.title}</h3>
+                  <p className="text-sm text-slate-600 mb-4">{course.description}</p>
+                  <div className="space-y-2 text-xs text-slate-500 border-t pt-4">
+                    <div className="flex items-center gap-2"><Users className="w-4 h-4 text-blue-600" /> {t.courses.instructor}: {course.instructor}</div>
+                    <div className="flex items-center gap-2"><MapPin className="w-4 h-4 text-blue-600" /> {t.courses.location}: {course.location}</div>
+                    <div className="flex items-center gap-2"><Calendar className="w-4 h-4 text-blue-600" /> {new Date(course.start_date).toLocaleDateString()}</div>
+                    <div className="flex items-center gap-2 font-semibold text-slate-700"><BookOpen className="w-4 h-4 text-emerald-600" /> {t.courses.seats}: {course.remaining_seats} / {course.max_seats}</div>
+                  </div>
+                </div>
+                <button
+                  disabled={course.status !== 'open' || course.remaining_seats <= 0}
+                  onClick={() => openCourseEnrollmentModal(course)}
+                  className="mt-6 w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white font-bold py-2.5 rounded-xl transition shadow-sm"
+                >
+                  تعبئة استمارة التسجيل في الدورة
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ==================== ANNOUNCEMENTS TAB ==================== */}
+      {activeTab === 'announcements' && (
+        <section className="max-w-5xl mx-auto py-12 px-4 space-y-6">
+          <h2 className="text-3xl font-extrabold mb-6">{t.nav.announcements}</h2>
+          {announcements.map((ann) => (
+            <article key={ann.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div className="flex justify-between items-center mb-2">
+                <span className="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">{ann.category}</span>
+                <span className="text-xs text-slate-400">{new Date(ann.created_at).toLocaleDateString()}</span>
+              </div>
+              <h3 className="text-xl font-bold mb-2">{ann.title}</h3>
+              <p className="text-slate-600 whitespace-pre-line">{ann.content}</p>
+            </article>
+          ))}
+        </section>
+      )}
+
+      {/* ==================== VERIFY CERTIFICATE TAB ==================== */}
+      {activeTab === 'verify' && (
+        <section className="max-w-xl mx-auto py-16 px-4">
+          <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm text-center">
+            <Award className="w-12 h-12 text-blue-600 mx-auto mb-3" />
+            <h2 className="text-2xl font-extrabold">{t.verify.title}</h2>
+            <p className="text-sm text-slate-500 mt-1 mb-6">{t.verify.subtitle}</p>
+            <form onSubmit={handleVerifyCertificate} className="flex gap-2">
+              <input
+                type="text"
+                placeholder={t.verify.placeholder}
+                value={serialQuery}
+                onChange={(e) => setSerialQuery(e.target.value)}
+                className="flex-1 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-600"
+              />
+              <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold flex items-center gap-1.5">
+                <Search className="w-4 h-4" /> {t.verify.btn}
+              </button>
+            </form>
+            {verifyError && <div className="mt-6 p-4 bg-red-50 text-red-700 rounded-xl text-sm font-medium">{verifyError}</div>}
+            {verifiedCert && (
+              <div className="mt-6 p-6 bg-emerald-50 border border-emerald-200 rounded-2xl text-right space-y-2">
+                <div className="flex items-center gap-2 text-emerald-700 font-bold text-lg">
+                  <CheckCircle2 className="w-6 h-6" /> شهادة إلكترونية معتمدة وصحيحة
+                </div>
+                <p className="text-sm"><strong>اسم الطالب:</strong> {verifiedCert.student_name}</p>
+                <p className="text-sm"><strong>الرقم الجامعي:</strong> {verifiedCert.university_id}</p>
+                <p className="text-sm"><strong>الدورة التدريبية:</strong> {verifiedCert.course_title}</p>
+                <p className="text-sm"><strong>الرقم التسلسلي:</strong> {verifiedCert.serial_number}</p>
+                <p className="text-sm"><strong>تاريخ الإصدار:</strong> {new Date(verifiedCert.issued_at).toLocaleDateString()}</p>
+                {verifiedCert.pdf_file && (
+                  <div className="pt-3">
+                    <a
+                      href={verifiedCert.pdf_file.startsWith('http') ? verifiedCert.pdf_file : `${(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api').replace('/api', '')}${verifiedCert.pdf_file}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold shadow"
+                    >
+                      <Download className="w-4 h-4" /> تحميل نسخة الشهادة المعتمدة (PDF)
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* ==================== DASHBOARD (STUDENT & ADMIN) ==================== */}
+      {activeTab === 'dashboard' && user && (
+        <section className="max-w-7xl mx-auto py-12 px-4 space-y-10">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <h2 className="text-2xl font-extrabold">{user.full_name}</h2>
+              <p className="text-sm text-slate-500">
+                الرقم الجامعي: {user.university_id} • {isAdminUser ? 'مسؤول في الجمعية العلمية' : 'طالب'}
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              {user.telegram_chat_id ? (
+                <span className="bg-emerald-100 text-emerald-800 px-4 py-2 rounded-xl text-xs font-bold">
+                  ✓ مرتبط ببوت تيليجرام
+                </span>
+              ) : (
+                <button
+                  onClick={handleGenerateTelegramToken}
+                  className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"
+                >
+                  <Send className="w-4 h-4" /> ربط حسابي ببوت تيليجرام
+                </button>
+              )}
+            </div>
+            {tgToken && (
+              <div className="w-full bg-sky-50 border border-sky-200 p-4 rounded-xl text-sm text-sky-900">
+                أرسل هذا الأمر إلى بوت الجمعية في تيليجرام لإكمال الربط: <code className="font-bold bg-white px-2 py-1 rounded">/start {tgToken}</code> <a href={`https://t.me/SabaScientificSocietyBot?start=${tgToken}`} target="_blank" rel="noopener noreferrer" className="inline-block mr-2 bg-sky-600 hover:bg-sky-700 text-white px-3 py-1 rounded-lg font-bold text-xs">فتح البوت في تيليجرام ↗</a>
+              </div>
+            )}
+          </div>
+
+          {isAdminUser && (
+            
+            <>
+            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6 mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <h3 className="text-lg font-extrabold text-slate-900">التحكم المطلق بالدورات المنشورة والتجريبية</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">تعديل بيانات أي دورة، إغلاقها، أو حذفها نهائياً بضغطة زر</p>
+                </div>
+                <span className="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">
+                  إجمالي الدورات: {courses.length}
+                </span>
+              </div>
+
+              {editingCourse && (
+                <form onSubmit={handleSaveEditedCourse} className="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-extrabold text-sm text-amber-900">تعديل الدورة: {editingCourse.title}</h4>
+                    <button type="button" onClick={() => setEditingCourse(null)} className="text-xs text-slate-500 hover:text-slate-800">إلغاء</button>
+                  </div>
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    <input required value={editingCourse.title} onChange={(e) => setEditingCourse({ ...editingCourse, title: e.target.value })} placeholder="عنوان الدورة" className="border rounded-xl px-3 py-2 text-xs bg-white" />
+                    <input required value={editingCourse.instructor} onChange={(e) => setEditingCourse({ ...editingCourse, instructor: e.target.value })} placeholder="المدرب" className="border rounded-xl px-3 py-2 text-xs bg-white" />
+                    <input required value={editingCourse.location} onChange={(e) => setEditingCourse({ ...editingCourse, location: e.target.value })} placeholder="القاعة" className="border rounded-xl px-3 py-2 text-xs bg-white" />
+                  </div>
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    <input type="number" min={1} value={editingCourse.max_seats} onChange={(e) => setEditingCourse({ ...editingCourse, max_seats: Number(e.target.value) })} placeholder="المقاعد" className="border rounded-xl px-3 py-2 text-xs bg-white" />
+                    <select value={editingCourse.status} onChange={(e) => setEditingCourse({ ...editingCourse, status: e.target.value as any })} className="border rounded-xl px-3 py-2 text-xs bg-white">
+                      <option value="open">مفتوحة للتسجيل</option>
+                      <option value="closed">مغلقة</option>
+                      <option value="completed">مكتملة</option>
+                    </select>
+                    <button type="submit" className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl py-2 px-4">حفظ التعديلات</button>
+                  </div>
+                  <textarea rows={2} value={editingCourse.description} onChange={(e) => setEditingCourse({ ...editingCourse, description: e.target.value })} placeholder="الوصف" className="w-full border rounded-xl px-3 py-2 text-xs bg-white" />
+                </form>
+              )}
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-right text-xs">
+                  <thead>
+                    <tr className="bg-slate-50 text-slate-600 border-b">
+                      <th className="py-3 px-3">عنوان الدورة</th>
+                      <th className="py-3 px-3">المدرب / القاعة</th>
+                      <th className="py-3 px-3">المقاعد</th>
+                      <th className="py-3 px-3">الحالة</th>
+                      <th className="py-3 px-3 text-left">إجراءات التحكم</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {courses.map((c) => (
+                      <tr key={c.id} className="hover:bg-slate-50/70">
+                        <td className="py-3 px-3 font-bold text-slate-900">{c.title}</td>
+                        <td className="py-3 px-3 text-slate-600">{c.instructor} - {c.location}</td>
+                        <td className="py-3 px-3">{c.approved_count} / {c.max_seats}</td>
+                        <td className="py-3 px-3">
+                          <span className={`px-2 py-0.5 rounded-full font-bold ${c.status === 'open' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'}`}>
+                            {c.status === 'open' ? 'مفتوحة' : c.status === 'closed' ? 'مغلقة' : 'مكتملة'}
+                          </span>
+                        </td>
+                        <td className="py-3 px-3 flex items-center justify-end gap-1.5">
+                          <button type="button" onClick={() => handleExportCourseExcel(c.id, c.title)} className="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold transition">Excel</button>
+                          <button type="button" onClick={() => handleExportCoursePDF(c.id)} className="px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white font-bold transition">كشف PDF</button>
+                          <button type="button" onClick={() => setEditingCourse(c)} className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold">تعديل</button>
+                          <button type="button" onClick={() => handleToggleCourseStatus(c)} className="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">
+                            {c.status === 'open' ? 'إغلاق' : 'فتح'}
+                          </button>
+                          <button type="button" onClick={() => handleDeleteCourse(c.id, c.title)} className="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold transition">
+                            حذف نهائي
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {achievements.length > 0 && (
+                <div className="pt-4 border-t border-slate-100">
+                  <h4 className="text-sm font-extrabold text-slate-800 mb-3">إدارة سجل الإنجازات والأرشيف ({achievements.length})</h4>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {achievements.map((ach: any) => (
+                      <div key={ach.id} className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
+                        <span className="font-bold text-slate-800 truncate">{ach.title}</span>
+                        <button type="button" onClick={() => handleDeleteAchievement(ach.id, ach.title)} className="shrink-0 px-2 py-1 rounded-lg bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold transition">
+                          حذف
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {adminUsers.length > 0 && (
+                <div className="pt-4 border-t border-slate-100">
+                  <h4 className="text-sm font-extrabold text-slate-800 mb-3">إدارة صلاحيات الأعضاء والمشرفين ({adminUsers.length})</h4>
+                  <div className="overflow-x-auto max-h-72">
+                    <table className="w-full text-right text-xs">
+                      <thead>
+                        <tr className="bg-slate-50 text-slate-600 border-b">
+                          <th className="py-2.5 px-3">الاسم</th>
+                          <th className="py-2.5 px-3">الرقم الجامعي / البريد</th>
+                          <th className="py-2.5 px-3">الصلاحية الحالية</th>
+                          <th className="py-2.5 px-3 text-left">تغيير الصلاحية</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {adminUsers.map((u) => (
+                          <tr key={u.id}>
+                            <td className="py-2.5 px-3 font-bold text-slate-900">{u.full_name}</td>
+                            <td className="py-2.5 px-3 text-slate-500">{u.university_id} - {u.email || 'بدون بريد'}</td>
+                            <td className="py-2.5 px-3 font-bold text-blue-700">{u.role}</td>
+                            <td className="py-2.5 px-3 text-left">
+                              <select
+                                value={u.role}
+                                onChange={(e) => handleUpdateUserRole(u, e.target.value)}
+                                className="border rounded-lg px-2.5 py-1 text-xs bg-white font-bold"
+                              >
+                                <option value="student">طالب (Student)</option>
+                                <option value="member">عضو جمعية (Member)</option>
+                                <option value="committee">مشرف لجنة (Committee)</option>
+                                <option value="admin">مدير إداري (Admin)</option>
+                              </select>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="grid lg:grid-cols-2 gap-8">
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <h3 className="text-lg font-extrabold mb-4 flex items-center gap-2 text-blue-950">
+                  <PlusCircle className="w-5 h-5 text-blue-600" /> نشر دورة تدريبية جديدة (بنظام الموافقة المسبقة)
+                </h3>
+                <form onSubmit={handleCreateCourse} className="space-y-4">
+                  <input required placeholder="عنوان الدورة التدريبية" value={newCourse.title} onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })} className="w-full border rounded-xl px-4 py-2.5 text-sm" />
+                  <div className="grid grid-cols-2 gap-3">
+                    <input required placeholder="اسم المدرب" value={newCourse.instructor} onChange={(e) => setNewCourse({ ...newCourse, instructor: e.target.value })} className="border rounded-xl px-4 py-2.5 text-sm" />
+                    <input required placeholder="القاعة / المكان" value={newCourse.location} onChange={(e) => setNewCourse({ ...newCourse, location: e.target.value })} className="border rounded-xl px-4 py-2.5 text-sm" />
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
+                    <input type="datetime-local" value={newCourse.start_date} onChange={(e) => setNewCourse({ ...newCourse, start_date: e.target.value })} className="border rounded-xl px-3 py-2 text-xs" />
+                    <input type="datetime-local" value={newCourse.end_date} onChange={(e) => setNewCourse({ ...newCourse, end_date: e.target.value })} className="border rounded-xl px-3 py-2 text-xs" />
+                    <input type="number" placeholder="المقاعد" value={newCourse.max_seats} onChange={(e) => setNewCourse({ ...newCourse, max_seats: Number(e.target.value) })} className="border rounded-xl px-3 py-2 text-sm" />
+                  </div>
+                  <textarea required placeholder="وصف الدورة ومحاورها..." value={newCourse.description} onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })} className="w-full border rounded-xl px-4 py-2.5 text-sm" rows={3} />
+                  <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm">
+                    نشر الدورة الآن
+                  </button>
+                </form>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-amber-200 p-6 shadow-sm">
+                <h3 className="text-lg font-extrabold mb-4 flex items-center gap-2 text-amber-900">
+                  <Trophy className="w-5 h-5 text-amber-500" /> توثيق إنجاز / دورة جديدة في الأرشيف
+                </h3>
+                <form onSubmit={handleCreateAchievement} className="space-y-4">
+                  <input
+                    required
+                    placeholder="عنوان الدورة أو الفعالية أو البطولة"
+                    value={newAchievement.title}
+                    onChange={(e) => setNewAchievement({ ...newAchievement, title: e.target.value })}
+                    className="w-full border rounded-xl px-4 py-2.5 text-sm"
+                  />
+                  <div className="grid grid-cols-2 gap-3">
+                    <select
+                      value={newAchievement.category}
+                      onChange={(e) => setNewAchievement({ ...newAchievement, category: e.target.value })}
+                      className="border rounded-xl px-3 py-2.5 text-sm bg-white"
+                    >
+                      <option value="courses">الدورات العلمية والتقوية</option>
+                      <option value="activities">الأنشطة الطلابية والمبادرات</option>
+                      <option value="sports">البطولات والأنشطة الرياضية</option>
+                    </select>
+                    <select
+                      value={newAchievement.year}
+                      onChange={(e) => setNewAchievement({ ...newAchievement, year: e.target.value })}
+                      className="border rounded-xl px-3 py-2.5 text-sm bg-white"
+                    >
+                      <option value="2026">عام 2026</option>
+                      <option value="2025">عام 2025</option>
+                      <option value="2024">عام 2024</option>
+                      <option value="2027">عام 2027</option>
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <input
+                      required
+                      placeholder="القسم / الفئة المستهدفة"
+                      value={newAchievement.target_audience}
+                      onChange={(e) => setNewAchievement({ ...newAchievement, target_audience: e.target.value })}
+                      className="border rounded-xl px-4 py-2.5 text-sm"
+                    />
+                    <input
+                      placeholder="المدرب أو النتيجة (مثال: المركز الأول)"
+                      value={newAchievement.trainer_or_badge}
+                      onChange={(e) => setNewAchievement({ ...newAchievement, trainer_or_badge: e.target.value })}
+                      className="border rounded-xl px-4 py-2.5 text-sm"
+                    />
+                  </div>
+                  <textarea
+                    required
+                    placeholder="شرح مختصر لمحاور الدورة أو تفاصيل الإنجاز..."
+                    value={newAchievement.description}
+                    onChange={(e) => setNewAchievement({ ...newAchievement, description: e.target.value })}
+                    className="w-full border rounded-xl px-4 py-2.5 text-sm"
+                    rows={3}
+                  />
+                  <button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 px-6 py-2.5 rounded-xl font-extrabold text-sm">
+                    حفظ ونشر في سجل الإنجازات
+                  </button>
+                </form>
+              </div>
+            </div>
+            </>
+          )}
+
+          {/* كشوفات الطلاب وإدارة الطلبات */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 overflow-x-auto space-y-5">
+            <div className="flex flex-wrap justify-between items-center gap-4">
+              <div>
+                <h3 className="text-lg font-extrabold text-slate-900">
+                  {isAdminUser ? 'كشوفات المسجلين ومراجعة الطلبات وإصدار الشهادات' : 'دوراتي المسجلة'}
+                </h3>
+                {isAdminUser && (
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    المسار الرسمي: اعتماد الطلب ← إتمام الدورة ← إصدار وإرسال الشهادة PDF إلى بريد الطالب
+                  </p>
+                )}
+              </div>
+
+              {isAdminUser && (
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <select
+                    value={selectedCourseReportFilter}
+                    onChange={(e) => setSelectedCourseReportFilter(e.target.value)}
+                    className="border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold bg-slate-50"
+                  >
+                    <option value="all">جميع الدورات ({enrollments.length})</option>
+                    {courses.map((c) => (
+                      <option key={c.id} value={String(c.id)}>
+                        {c.title}
+                      </option>
+                    ))}
+                  </select>
+
+                  <button
+                    onClick={handleCopyWhatsAppNumbers}
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                  >
+                    <Phone className="w-3.5 h-3.5" /> نسخ أرقام الواتساب
+                  </button>
+
+                  <button
+                    onClick={handleExportCSV}
+                    className="bg-slate-900 hover:bg-slate-800 text-amber-400 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                  >
+                    <FileSpreadsheet className="w-3.5 h-3.5" /> تصدير كشف Excel
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <table className="w-full text-sm text-right border-collapse">
+              <thead className="bg-slate-100 text-slate-700 border-b">
+                <tr>
+                  <th className="p-3">الدورة</th>
+                  {isAdminUser && <th className="p-3">الاسم الرباعي</th>}
+                  {isAdminUser && <th className="p-3">الرقم الجامعي</th>}
+                  {isAdminUser && <th className="p-3">التخصص</th>}
+                  {isAdminUser && <th className="p-3">المستوى</th>}
+                  {isAdminUser && <th className="p-3">رقم الواتساب</th>}
+                  <th className="p-3">الحالة</th>
+                  <th className="p-3">الشهادة</th>
+                  <th className="p-3">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {filteredAdminEnrollments.map((enr) => (
+                  <tr key={enr.id} className="hover:bg-slate-50/80">
+                    <td className="p-3 font-bold text-slate-900">{enr.course_title}</td>
+                    {isAdminUser && <td className="p-3 font-semibold">{enr.student_name}</td>}
+                    {isAdminUser && <td className="p-3 font-mono text-xs">{enr.student_university_id}</td>}
+                    {isAdminUser && <td className="p-3 text-xs">{enr.student_department || '—'}</td>}
+                    {isAdminUser && <td className="p-3 text-xs font-bold">{enr.student_level ? `المستوى ${enr.student_level}` : '—'}</td>}
+                    {isAdminUser && (
+                      <td className="p-3 font-mono text-xs text-emerald-700 font-bold" dir="ltr">
+                        {enr.student_phone || '—'}
+                      </td>
+                    )}
+                    <td className="p-3">
+                      <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
+                        enr.status === 'approved' ? 'bg-emerald-100 text-emerald-700' :
+                        enr.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
+                      }`}>
+                        {enr.status === 'approved' ? (enr.attended ? 'أتمّ الدورة' : 'مقبول') : enr.status === 'rejected' ? 'مرفوض' : 'قيد المراجعة'}
+                      </span>
+                    </td>
+                    <td className="p-3 font-mono text-xs">{enr.certificate_serial || '—'}</td>
+                    <td className="p-3">
+                      <div className="flex flex-wrap gap-2">
+                        {isAdminUser && enr.status === 'pending' && (
+                          <>
+                            <button onClick={() => handleReviewEnrollment(enr.id, 'approved')} className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
+                              <CheckCircle2 className="w-3.5 h-3.5" /> اعتماد
+                            </button>
+                            <button onClick={() => handleReviewEnrollment(enr.id, 'rejected')} className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
+                              <XCircle className="w-3.5 h-3.5" /> رفض
+                            </button>
+                          </>
+                        )}
+                        {isAdminUser && enr.status === 'approved' && !enr.attended && (
+                          <button onClick={() => handleMarkCompleted(enr.id)} className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1 rounded-lg text-xs">
+                            ✓ اعتماد الإتمام
+                          </button>
+                        )}
+                        {isAdminUser && enr.status === 'approved' && enr.attended && !enr.certificate_serial && (
+                          <button onClick={() => handleIssueCertificate(enr.id)} className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-1 rounded-lg text-xs flex items-center gap-1">
+                            <Award className="w-3.5 h-3.5" /> إصدار وإرسال PDF
+                          </button>
+                        )}
+                        {enr.certificate_pdf && (
+                          <a
+                            href={enr.certificate_pdf.startsWith('http') ? enr.certificate_pdf : `${(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api').replace('/api', '')}${enr.certificate_pdf}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="bg-slate-800 hover:bg-slate-900 text-amber-400 font-bold px-3 py-1 rounded-lg text-xs inline-flex items-center gap-1"
+                          >
+                            <Download className="w-3.5 h-3.5" /> تحميل PDF
+                          </a>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* ==================== OFFICIAL COURSE REGISTRATION MODAL ==================== */}
+      {enrollModalCourse && (
+        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <button
+              onClick={() => setEnrollModalCourse(null)}
+              className="absolute top-5 left-5 text-slate-400 hover:text-slate-700"
+            >
+              <XCircle className="w-6 h-6" />
+            </button>
+
+            <div className="mb-5 border-b border-slate-100 pb-4">
+              <span className="inline-block bg-blue-50 text-blue-700 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                استمارة قيد رسمية • الجمعية العلمية
+              </span>
+              <h3 className="text-xl font-black text-slate-900">{enrollModalCourse.title}</h3>
+              <p className="text-xs text-slate-500 mt-1">
+                يرجى تعبئة بياناتك بدقة لاعتماد طلبك وإضافتك في كشوفات الدورة ومجموعة الواتساب الرسمية
+              </p>
+            </div>
+
+            {enrollFormError && (
+              <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-bold text-center">
+                {enrollFormError}
+              </div>
+            )}
+
+            <form onSubmit={handleOfficialCourseSubmit} className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">الاسم الرباعي الكامل (كما سيظهر في الشهادة) *</label>
+                <input
+                  required
+                  placeholder="مثال: قصي يحيى علي العصيمي"
+                  value={enrollForm.full_name}
+                  onChange={(e) => setEnrollForm({ ...enrollForm, full_name: e.target.value })}
+                  className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">الرقم الجامعي *</label>
+                  <input
+                    required
+                    disabled={Boolean(user)}
+                    placeholder="مثال: 202410150"
+                    value={enrollForm.university_id}
+                    onChange={(e) => setEnrollForm({ ...enrollForm, university_id: e.target.value })}
+                    className="w-full border border-slate-300 disabled:bg-slate-100 rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">رقم الواتساب (لإضافتك للمجموعة) *</label>
+                  <input
+                    required
+                    type="tel"
+                    placeholder="77xxxxxxx"
+                    value={enrollForm.phone}
+                    onChange={(e) => setEnrollForm({ ...enrollForm, phone: e.target.value })}
+                    className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">التخصص / القسم الأكاديمي *</label>
+                  <select
+                    value={enrollForm.department}
+                    onChange={(e) => setEnrollForm({ ...enrollForm, department: e.target.value })}
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"
+                  >
+                    <option value="cyber">الأمن السيبراني</option>
+                    <option value="ai">الذكاء الاصطناعي</option>
+                    <option value="cs">علوم الحاسوب</option>
+                    <option value="it">تقنية المعلومات</option>
+                    <option value="is">نظم المعلومات</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">المستوى الدراسي *</label>
+                  <select
+                    value={enrollForm.academic_level}
+                    onChange={(e) => setEnrollForm({ ...enrollForm, academic_level: Number(e.target.value) })}
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"
+                  >
+                    <option value={1}>المستوى الأول</option>
+                    <option value={2}>المستوى الثاني</option>
+                    <option value={3}>المستوى الثالث</option>
+                    <option value={4}>المستوى الرابع</option>
+                  </select>
+                </div>
+              </div>
+
+              {!user && (
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني (لاستلام الشهادة) *</label>
+                    <input
+                      required
+                      type="email"
+                      placeholder="name@gmail.com"
+                      value={enrollForm.email}
+                      onChange={(e) => setEnrollForm({ ...enrollForm, email: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">كلمة مرور لمتابعة طلبك *</label>
+                    <input
+                      required
+                      type="password"
+                      minLength={6}
+                      placeholder="6 أحرف على الأقل"
+                      value={enrollForm.password}
+                      onChange={(e) => setEnrollForm({ ...enrollForm, password: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="pt-3">
+                <button
+                  type="submit"
+                  disabled={enrollSubmitting}
+                  className="w-full bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 text-white py-3 rounded-xl font-extrabold text-sm transition shadow-lg shadow-blue-700/20"
+                >
+                  {enrollSubmitting ? 'جاري إرسال الاستمارة...' : 'إرسال استمارة التسجيل للمراجعة والاعتماد'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ==================== AUTH MODAL ==================== */}
+      {authOpen && (
+        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-slate-100 relative my-8">
+            <button
+              onClick={() => {
+                resetAuthModalState(false);
+                setAuthOpen(false);
+              }}
+              className="absolute top-5 left-5 text-slate-400 hover:text-slate-700 transition"
+            >
+              <XCircle className="w-6 h-6" />
+            </button>
+
+            <div className="text-center mb-5">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 mb-3">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                {googlePendingProfile
+                  ? 'إكمال ملفك الجامعي'
+                  : otpStep
+                  ? 'تأكيد البريد الإلكتروني'
+                  : isRegisterMode
+                  ? 'إنشاء حساب جامعي جديد'
+                  : 'بوابة الدخول الموحدة'}
+              </h3>
+              <p className="text-xs text-slate-500 mt-1">
+                الجمعية العلمية - كلية تكنولوجيا المعلومات وعلوم الحاسوب
+              </p>
+            </div>
+
+            {!googlePendingProfile && !otpStep && (
+              <div className="grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-5 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => resetAuthModalState(false)}
+                  className={`py-2.5 rounded-xl transition ${
+                    !isRegisterMode ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  تسجيل الدخول (Sign In)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => resetAuthModalState(true)}
+                  className={`py-2.5 rounded-xl transition ${
+                    isRegisterMode ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  حساب جديد (Sign Up)
+                </button>
+              </div>
+            )}
+
+            {authError && (
+              <div className="mb-4 p-3 bg-red-50 border border-red-100 text-red-700 rounded-xl text-xs font-medium text-center">
+                {authError}
+              </div>
+            )}
+            {authSuccessMsg && (
+              <div className="mb-4 p-3 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-xl text-xs font-medium text-center">
+                {authSuccessMsg}
+              </div>
+            )}
+
+            {googlePendingProfile ? (
+              <form onSubmit={handleGoogleProfileComplete} className="space-y-3.5">
+                <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700">
+                  Google: <strong className="text-blue-800">{googlePendingProfile.email}</strong>
+                </div>
+                <input
+                  required
+                  placeholder="الرقم الجامعي (202410150)"
+                  value={authForm.university_id}
+                  onChange={(e) => setAuthForm({ ...authForm, university_id: e.target.value })}
+                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                />
+                <input
+                  required
+                  placeholder="رقم الواتساب / الهاتف"
+                  value={authForm.phone}
+                  onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })}
+                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                />
+                <div className="grid grid-cols-2 gap-3">
+                  <select
+                    value={authForm.department}
+                    onChange={(e) => setAuthForm({ ...authForm, department: e.target.value })}
+                    className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
+                  >
+                    <option value="cyber">الأمن السيبراني</option>
+                    <option value="ai">الذكاء الاصطناعي</option>
+                    <option value="cs">علوم الحاسوب</option>
+                    <option value="it">تقنية المعلومات</option>
+                    <option value="is">نظم المعلومات</option>
+                  </select>
+                  <select
+                    value={authForm.academic_level}
+                    onChange={(e) => setAuthForm({ ...authForm, academic_level: Number(e.target.value) })}
+                    className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
+                  >
+                    <option value={1}>المستوى الأول</option>
+                    <option value={2}>المستوى الثاني</option>
+                    <option value={3}>المستوى الثالث</option>
+                    <option value={4}>المستوى الرابع</option>
+                  </select>
+                </div>
+                <button
+                  type="submit"
+                  disabled={authLoading}
+                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-blue-600/20"
+                >
+                  {authLoading ? '...' : 'إكمال التسجيل والدخول'}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleAuthSubmit} className="space-y-3.5">
+                {otpStep ? (
+                  <>
+                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 text-center leading-relaxed">
+                      أدخل رمز التحقق (6 أرقام) المرسل إلى:
+                      <div className="font-bold text-slate-900 mt-1" dir="ltr">{authForm.email}</div>
+                    </div>
+                    <input
+                      required
+                      maxLength={6}
+                      inputMode="numeric"
+                      pattern="[0-9]{6}"
+                      placeholder="000000"
+                      value={otpCode}
+                      onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      className="w-full border-2 border-blue-200 focus:border-blue-600 rounded-2xl px-4 py-3.5 text-center text-2xl font-extrabold tracking-[0.45em] focus:outline-none"
+                      dir="ltr"
+                    />
+                    <button
+                      type="submit"
+                      disabled={authLoading || otpCode.length !== 6}
+                      className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-emerald-600/20"
+                    >
+                      {authLoading ? '...' : 'تأكيد الرمز وإنشاء الحساب'}
+                    </button>
+                    <div className="flex items-center justify-between text-xs pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOtpStep(false);
+                          setOtpCode('');
+                          setAuthSuccessMsg('');
+                        }}
+                        className="text-slate-500 hover:text-slate-800 underline"
+                      >
+                        تعديل البيانات
+                      </button>
+                      <button
+                        type="button"
+                        disabled={authLoading}
+                        onClick={async () => {
+                          setAuthError('');
+                          setAuthLoading(true);
+                          try {
+                            const res = await api.post('/auth/send-otp/', authForm);
+                            setAuthSuccessMsg(res.data.detail || 'OTP sent.');
+                          } catch (err: any) {
+                            setAuthError(err.response?.data?.detail || 'Error resending OTP.');
+                          } finally {
+                            setAuthLoading(false);
+                          }
+                        }}
+                        className="text-blue-600 font-bold hover:underline"
+                      >
+                        إعادة إرسال الرمز
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <input
+                      required
+                      placeholder="الرقم الجامعي (202410150)"
+                      value={authForm.university_id}
+                      onChange={(e) => setAuthForm({ ...authForm, university_id: e.target.value })}
+                      className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                    />
+                    {isRegisterMode && (
+                      <>
+                        <input
+                          required
+                          placeholder="الاسم الرباعي الكامل"
+                          value={authForm.full_name}
+                          onChange={(e) => setAuthForm({ ...authForm, full_name: e.target.value })}
+                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                        />
+                        <input
+                          required
+                          type="email"
+                          placeholder="البريد الإلكتروني"
+                          value={authForm.email}
+                          onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
+                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                        />
+                        <input
+                          required
+                          placeholder="رقم الواتساب / الهاتف"
+                          value={authForm.phone}
+                          onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })}
+                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                        />
+                        <div className="grid grid-cols-2 gap-3">
+                          <select
+                            value={authForm.department}
+                            onChange={(e) => setAuthForm({ ...authForm, department: e.target.value })}
+                            className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
+                          >
+                            <option value="cyber">الأمن السيبراني</option>
+                            <option value="ai">الذكاء الاصطناعي</option>
+                            <option value="cs">علوم الحاسوب</option>
+                            <option value="it">تقنية المعلومات</option>
+                            <option value="is">نظم المعلومات</option>
+                          </select>
+                          <select
+                            value={authForm.academic_level}
+                            onChange={(e) => setAuthForm({ ...authForm, academic_level: Number(e.target.value) })}
+                            className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
+                          >
+                            <option value={1}>المستوى الأول</option>
+                            <option value={2}>المستوى الثاني</option>
+                            <option value={3}>المستوى الثالث</option>
+                            <option value={4}>المستوى الرابع</option>
+                          </select>
+                        </div>
+                      </>
+                    )}
+                    <input
+                      required
+                      type="password"
+                      placeholder="كلمة المرور (6 أحرف فأكثر)"
+                      value={authForm.password}
+                      onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+                      className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
+                    />
+                    <button
+                      type="submit"
+                      disabled={authLoading}
+                      className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-blue-600/20"
+                    >
+                      {authLoading
+                        ? '...'
+                        : isRegisterMode
+                        ? 'إرسال رمز التحقق إلى البريد'
+                        : 'تسجيل الدخول'}
+                    </button>
+                  </>
+                )}
+              </form>
+            )}
+
+            {!googlePendingProfile && !otpStep && (
+              <>
+                <div className="relative my-5">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-slate-200" />
+                  </div>
+                  <div className="relative flex justify-center text-xs">
+                    <span className="bg-white px-3 text-slate-400 font-medium">أو المتابعة عبر</span>
+                  </div>
+                </div>
+                <div className="flex justify-center">
+                  <div id="google-signin-btn" className="min-h-[42px]" />
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Footer */}
+      <footer className="bg-[#040914] text-slate-400 border-t border-white/10 pt-14 pb-8 px-4 mt-20">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10 text-sm">
+          <div className="space-y-3">
+            <h4 className="text-white font-black text-lg">الجمعية العلمية — كلية تكنولوجيا المعلومات</h4>
+            <p className="text-xs leading-relaxed text-slate-400">
+              الكيان الطلابي الأكاديمي الرسمي لطلاب كلية تكنولوجيا المعلومات وعلوم الحاسوب بجامعة إقليم سبأ. نسعى لصناعة بيئة تقنية محفزة للإبداع والتميز.
+            </p>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-3">روابط سريعة</h4>
+            <ul className="space-y-2 text-xs">
+              <li><button onClick={() => setActiveTab('home')} className="hover:text-amber-400 transition">الرئيسية والهوية المؤسسية</button></li>
+              <li><button onClick={() => setActiveTab('achievements')} className="hover:text-amber-400 transition">سجل الإنجازات الموثق (2024–2026)</button></li>
+              <li><button onClick={() => setActiveTab('courses')} className="hover:text-amber-400 transition">الدورات التدريبية المتاحة</button></li>
+              <li><button onClick={() => setActiveTab('verify')} className="hover:text-amber-400 transition">التحقق من الشهادات الإلكترونية</button></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-white font-bold mb-3">التواصل والاعتماد</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              مقر الكلية — جامعة إقليم سبأ، مأرب<br />
+              جميع الشهادات الصادرة عبر المنصة محمية برمز تحقق رقمي QR ورقم تسلسلي فريد.
+            </p>
+          </div>
+        </div>
+        <div className="text-center text-xs pt-6 text-slate-500">
+          © {new Date().getFullYear()} الجمعية العلمية — كلية تكنولوجيا المعلومات وعلوم الحاسوب، جامعة إقليم سبأ. جميع الحقوق محفوظة.
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -3672,9 +4791,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -4927,9 +6044,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -6182,9 +7297,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -7437,9 +8550,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -8692,9 +9803,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -9947,9 +11056,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -11202,9 +12309,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -12457,9 +13562,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -13712,9 +14815,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -14967,9 +16068,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -16222,9 +17321,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -17477,9 +18574,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -18732,1264 +19827,7 @@ export default App<section className="max-w-7xl mx-auto px-4 py-12">
   );
 }
 
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
-
-          <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
-            <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              <div className="border-l border-slate-100 last:border-none">
-                <div className="text-3xl sm:text-4xl font-black text-blue-800">{achievements.length || 21}+</div>
-                <div className="text-xs sm:text-sm font-bold text-slate-600 mt-1.5">إنجازاً ومبادرة موثقة (2024–2026)</div>
-              </div>
-              <div className="border-l border-slate-100 last:border-none">
-                <div className="text-3xl sm:text-4xl font-black text-emerald-600">{courseAchievementsCount || 12}</div>
-                <div className="text-xs sm:text-sm font-bold text-slate-600 mt-1.5">دورات تخصصية ومسارات تقوية</div>
-              </div>
-              <div className="border-l border-slate-100 last:border-none">
-                <div className="text-3xl sm:text-4xl font-black text-amber-500">5</div>
-                <div className="text-xs sm:text-sm font-bold text-slate-600 mt-1.5">أقسام أكاديمية تحت مظلة الجمعية</div>
-              </div>
-              <div>
-                <div className="text-3xl sm:text-4xl font-black text-purple-700">🏆 1st</div>
-                <div className="text-xs sm:text-sm font-bold text-slate-600 mt-1.5">بطل دوري كليات الجامعة</div>
-              </div>
-            </div>
-          </section>
-
-          <section className="max-w-7xl mx-auto pt-20 pb-12 px-4">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="inline-flex items-center gap-1.5 bg-blue-100 text-blue-800 px-3.5 py-1 rounded-full text-xs font-extrabold mb-3">
-                <Compass className="w-3.5 h-3.5" /> الهوية المؤسسية للجمعية
-              </span>
-              <h2 className="text-3xl font-black text-slate-900">رؤيتنا، رسالتنا، وقيمنا</h2>
-              <p className="text-slate-600 text-sm sm:text-base mt-2">
-                نعمل وفق رؤية مؤسسية واضحة تجعل من الطالب محوراً للعملية التعليمية والتطوير التقني في جامعة إقليم سبأ.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-3xl p-8 shadow-lg border border-blue-900">
-                <div className="w-12 h-12 rounded-2xl bg-amber-400/20 text-amber-400 flex items-center justify-center mb-5">
-                  <Eye className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-black mb-3 text-amber-400">رؤيتنا (Our Vision)</h3>
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  الريادة والتميز الطلابي على مستوى الجامعات اليمنية في بناء جيل تقني مبدع، متسلح بالمعرفة الحديثة، وقادر على المنافسة في سوق العمل والبحث العلمي.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-3xl p-8 shadow-md border border-slate-200">
-                <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-5">
-                  <Target className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-black mb-3 text-slate-900">رسالتنا (Our Mission)</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  تمكين طلاب كلية تكنولوجيا المعلومات وعلوم الحاسوب أكاديمياً ومهارياً عبر تنفيذ الدورات النوعية، المسارات البرمجية، دعم المستجدين، ورعاية المواهب والأنشطة الطلابية.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-3xl p-8 shadow-md border border-slate-200">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
-                  <Star className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-black mb-3 text-slate-900">قيمنا الجوهرية</h3>
-                <ul className="text-slate-600 text-sm space-y-2">
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> الإتقان والجودة في كل برنامج تدريبي</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> الشفافية وتكافؤ الفرص لجميع الطلاب</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> روح الفريق والعمل التطوعي المؤسسي</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          <section className="bg-slate-100/80 border-y border-slate-200/80 py-16 px-4">
-            <div className="max-w-7xl mx-auto">
-              <div className="text-center max-w-2xl mx-auto mb-12">
-                <h2 className="text-3xl font-black text-slate-900">أهدافنا الاستراتيجية</h2>
-                <p className="text-slate-600 text-sm mt-2">ستة محاور رئيسية تقود خططنا السنوية لخدمة طلاب الكلية</p>
-              </div>
-
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {strategicGoals.map((goal, idx) => {
-                  const IconComponent = goal.icon;
-                  return (
-                    <div key={idx} className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition">
-                      <div className={`w-12 h-12 rounded-xl ${goal.color} flex items-center justify-center mb-4`}>
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                      <h3 className="font-extrabold text-lg text-slate-900 mb-2">{goal.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{goal.desc}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          <section className="max-w-7xl mx-auto py-16 px-4">
-            <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 flex items-center gap-2">
-                  <Sparkles className="w-6 h-6 text-amber-500" />
-                  <span>نماذج من حصاد الجمعية (2024–2026)</span>
-                </h2>
-                <p className="text-slate-600 text-sm mt-1">أرقام وإنجازات حقيقية على أرض الواقع تتحدث عن حجم العطاء</p>
-              </div>
-              <button
-                onClick={() => setActiveTab('achievements')}
-                className="bg-slate-900 text-white hover:bg-blue-700 px-6 py-3 rounded-xl font-bold text-sm transition shadow"
-              >
-                عرض السجل الكامل ({achievements.length}) ومصنفاً حسب السنوات ←
-              </button>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {achievements.slice(0, 6).map((item) => (
-                <div key={item.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className={`text-xs font-bold px-3 py-1 rounded-full ${
-                        item.category === 'courses'
-                          ? 'bg-blue-100 text-blue-800'
-                          : item.category === 'sports'
-                          ? 'bg-amber-100 text-amber-800'
-                          : 'bg-emerald-100 text-emerald-800'
-                      }`}>
-                        {item.category_display}
-                      </span>
-                      <span className="text-xs font-black bg-slate-900 text-amber-400 px-2.5 py-1 rounded-lg">
-                        {item.year}
-                      </span>
-                    </div>
-                    <h3 className="font-bold text-lg text-slate-900 mb-2 leading-snug">{item.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{item.description}</p>
-                  </div>
-                  <div className="pt-3 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-500">
-                    <span className="font-semibold text-slate-700">🎯 {item.target_audience}</span>
-                    {item.trainer_or_badge && (
-                      <span className="bg-slate-100 text-slate-800 px-2.5 py-1 rounded-md font-bold">
-                        {item.trainer_or_badge}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-        </main>
-      )}
-
-      {/* ==================== ACHIEVEMENTS ARCHIVE TAB ==================== */}
-      {activeTab === 'achievements' && (
-        <section className="max-w-7xl mx-auto py-12 px-4 space-y-8">
-          <div className="bg-gradient-to-l from-slate-950 via-blue-950 to-slate-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-amber-500/20">
-            <div className="max-w-3xl">
-              <span className="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3.5 py-1 rounded-full text-xs font-bold mb-3">
-                الأرشيف الرسمي الموثق • 2024 — 2026
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black mb-3">حصاد وإنجازات الجمعية العلمية</h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                سجل متكامل يوثّق جهود الجمعية العلمية بكلية تكنولوجيا المعلومات وعلوم الحاسوب في التأهيل التقني، دعم التحصيل الأكاديمي، رعاية المستجدين، والتمثيل الرياضي المشرف للكلية.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-500 flex items-center gap-1 ml-2">
-                <Filter className="w-4 h-4" /> التصنيف:
-              </span>
-              {[
-                { key: 'all', label: `الكل (${achievements.length})` },
-                { key: 'courses', label: `الدورات العلمية والتقوية (${courseAchievementsCount})` },
-                { key: 'activities', label: `الأنشطة الطلابية والمبادرات (${activityAchievementsCount})` },
-                { key: 'sports', label: `البطولات الرياضية (${sportAchievementsCount})` },
-              ].map((cat) => (
-                <button
-                  key={cat.key}
-                  onClick={() => setAchCategoryFilter(cat.key)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
-                    achCategoryFilter === cat.key
-                      ? 'bg-blue-700 text-white shadow'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-500">السنة:</span>
-              {['all', '2024', '2025', '2026'].map((yr) => (
-                <button
-                  key={yr}
-                  onClick={() => setAchYearFilter(yr)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition ${
-                    achYearFilter === yr
-                      ? 'bg-amber-500 text-slate-950 shadow'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {yr === 'all' ? 'جميع السنوات' : yr}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredAchievements.map((item) => (
-              <div
-                key={item.id}
-                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span
-                      className={`text-xs font-bold px-3 py-1 rounded-full ${
-                        item.category === 'courses'
-                          ? 'bg-blue-100 text-blue-800'
-                          : item.category === 'sports'
-                          ? 'bg-amber-100 text-amber-800'
-                          : 'bg-emerald-100 text-emerald-800'
-                      }`}
-                    >
-                      {item.category_display}
-                    </span>
-                    <span className="text-xs font-black bg-slate-900 text-amber-400 px-2.5 py-1 rounded-lg">
-                      {item.year}
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-lg text-slate-900 mb-2 leading-snug">{item.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{item.description}</p>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 space-y-2 text-xs">
-                  <div className="text-slate-700 font-semibold">🎯 الفئة المستهدفة: {item.target_audience}</div>
-                  {item.trainer_or_badge && (
-                    <div className="inline-block bg-slate-100 text-slate-800 px-3 py-1 rounded-lg font-bold">
-                      {item.trainer_or_badge}
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ==================== LEADERSHIP TAB ==================== */}
-      {activeTab === 'leadership' && (
-        <section className="max-w-7xl mx-auto py-12 px-4 space-y-12">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl font-extrabold text-slate-900">{t.leadership.title}</h2>
-            <p className="text-slate-600 mt-2">{t.leadership.subtitle}</p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-bold text-blue-950 border-r-4 border-amber-500 pr-3 mb-6">
-              {t.leadership.supremeTitle}
-            </h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {supremeMembers.map((member) => (
-                <div
-                  key={member.id}
-                  className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex items-start gap-4"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-blue-950 text-amber-400 flex items-center justify-center font-extrabold text-lg shrink-0">
-                    {member.full_name.charAt(0)}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-base">{member.full_name}</h4>
-                    <p className="text-sm text-blue-700 font-medium mt-1">{member.role_title}</p>
-                    <span className="inline-block mt-2 text-xs bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full">
-                      {member.department_display}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
-              <h3 className="text-xl font-bold text-blue-950 border-r-4 border-blue-600 pr-3">
-                {t.leadership.deptTitle}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {(['all', 'cyber', 'ai', 'cs', 'it', 'is'] as const).map((deptKey) => (
-                  <button
-                    key={deptKey}
-                    onClick={() => setSelectedDeptFilter(deptKey)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                      selectedDeptFilter === deptKey
-                        ? 'bg-blue-700 text-white'
-                        : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    {deptKey === 'all' ? t.leadership.filterAll : t.departments[deptKey]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {deptMembers.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">
-                سيتم إضافة قوائم أعضاء اللجان في هذا القسم قريباً.
-              </div>
-            ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {deptMembers.map((member) => (
-                  <div
-                    key={member.id}
-                    className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-start gap-4"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-slate-100 text-blue-900 flex items-center justify-center font-bold shrink-0">
-                      {member.full_name.charAt(0)}
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900">{member.full_name}</h4>
-                      <p className="text-sm text-slate-600 mt-0.5">{member.role_title}</p>
-                      <span className="inline-block mt-2 text-xs bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">
-                        {member.department_display}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-          )}
-
-      {/* ==================== COURSES TAB ==================== */}
-      {activeTab === 'courses' && (
-        <section className="max-w-7xl mx-auto py-12 px-4">
-          <div className="mb-8">
-            <h2 className="text-3xl font-extrabold">{t.courses.title}</h2>
-            <p className="text-sm text-slate-600 mt-1">اختر الدورة المناسبة وقم بتعبئة استمارة القيد الرسمية ليتم مراجعة طلبك واعتماده</p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {courses.map((course) => (
-              <div key={course.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-800">
-                    {course.status === 'open' ? t.courses.open : t.courses.closed}
-                  </span>
-                  <h3 className="text-xl font-bold mt-3 mb-2">{course.title}</h3>
-                  <p className="text-sm text-slate-600 mb-4">{course.description}</p>
-                  <div className="space-y-2 text-xs text-slate-500 border-t pt-4">
-                    <div className="flex items-center gap-2"><Users className="w-4 h-4 text-blue-600" /> {t.courses.instructor}: {course.instructor}</div>
-                    <div className="flex items-center gap-2"><MapPin className="w-4 h-4 text-blue-600" /> {t.courses.location}: {course.location}</div>
-                    <div className="flex items-center gap-2"><Calendar className="w-4 h-4 text-blue-600" /> {new Date(course.start_date).toLocaleDateString()}</div>
-                    <div className="flex items-center gap-2 font-semibold text-slate-700"><BookOpen className="w-4 h-4 text-emerald-600" /> {t.courses.seats}: {course.remaining_seats} / {course.max_seats}</div>
-                  </div>
-                </div>
-                <button
-                  disabled={course.status !== 'open' || course.remaining_seats <= 0}
-                  onClick={() => openCourseEnrollmentModal(course)}
-                  className="mt-6 w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white font-bold py-2.5 rounded-xl transition shadow-sm"
-                >
-                  تعبئة استمارة التسجيل في الدورة
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ==================== ANNOUNCEMENTS TAB ==================== */}
-      {activeTab === 'announcements' && (
-        <section className="max-w-5xl mx-auto py-12 px-4 space-y-6">
-          <h2 className="text-3xl font-extrabold mb-6">{t.nav.announcements}</h2>
-          {announcements.map((ann) => (
-            <article key={ann.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">{ann.category}</span>
-                <span className="text-xs text-slate-400">{new Date(ann.created_at).toLocaleDateString()}</span>
-              </div>
-              <h3 className="text-xl font-bold mb-2">{ann.title}</h3>
-              <p className="text-slate-600 whitespace-pre-line">{ann.content}</p>
-            </article>
-          ))}
-        </section>
-      )}
-
-      {/* ==================== VERIFY CERTIFICATE TAB ==================== */}
-      {activeTab === 'verify' && (
-        <section className="max-w-xl mx-auto py-16 px-4">
-          <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm text-center">
-            <Award className="w-12 h-12 text-blue-600 mx-auto mb-3" />
-            <h2 className="text-2xl font-extrabold">{t.verify.title}</h2>
-            <p className="text-sm text-slate-500 mt-1 mb-6">{t.verify.subtitle}</p>
-            <form onSubmit={handleVerifyCertificate} className="flex gap-2">
-              <input
-                type="text"
-                placeholder={t.verify.placeholder}
-                value={serialQuery}
-                onChange={(e) => setSerialQuery(e.target.value)}
-                className="flex-1 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-600"
-              />
-              <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold flex items-center gap-1.5">
-                <Search className="w-4 h-4" /> {t.verify.btn}
-              </button>
-            </form>
-            {verifyError && <div className="mt-6 p-4 bg-red-50 text-red-700 rounded-xl text-sm font-medium">{verifyError}</div>}
-            {verifiedCert && (
-              <div className="mt-6 p-6 bg-emerald-50 border border-emerald-200 rounded-2xl text-right space-y-2">
-                <div className="flex items-center gap-2 text-emerald-700 font-bold text-lg">
-                  <CheckCircle2 className="w-6 h-6" /> شهادة إلكترونية معتمدة وصحيحة
-                </div>
-                <p className="text-sm"><strong>اسم الطالب:</strong> {verifiedCert.student_name}</p>
-                <p className="text-sm"><strong>الرقم الجامعي:</strong> {verifiedCert.university_id}</p>
-                <p className="text-sm"><strong>الدورة التدريبية:</strong> {verifiedCert.course_title}</p>
-                <p className="text-sm"><strong>الرقم التسلسلي:</strong> {verifiedCert.serial_number}</p>
-                <p className="text-sm"><strong>تاريخ الإصدار:</strong> {new Date(verifiedCert.issued_at).toLocaleDateString()}</p>
-                {verifiedCert.pdf_file && (
-                  <div className="pt-3">
-                    <a
-                      href={verifiedCert.pdf_file.startsWith('http') ? verifiedCert.pdf_file : `${(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api').replace('/api', '')}${verifiedCert.pdf_file}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold shadow"
-                    >
-                      <Download className="w-4 h-4" /> تحميل نسخة الشهادة المعتمدة (PDF)
-                    </a>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* ==================== DASHBOARD (STUDENT & ADMIN) ==================== */}
-      {activeTab === 'dashboard' && user && (
-        <section className="max-w-7xl mx-auto py-12 px-4 space-y-10">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-wrap justify-between items-center gap-4">
-            <div>
-              <h2 className="text-2xl font-extrabold">{user.full_name}</h2>
-              <p className="text-sm text-slate-500">
-                الرقم الجامعي: {user.university_id} • {isAdminUser ? 'مسؤول في الجمعية العلمية' : 'طالب'}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              {user.telegram_chat_id ? (
-                <span className="bg-emerald-100 text-emerald-800 px-4 py-2 rounded-xl text-xs font-bold">
-                  ✓ مرتبط ببوت تيليجرام
-                </span>
-              ) : (
-                <button
-                  onClick={handleGenerateTelegramToken}
-                  className="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"
-                >
-                  <Send className="w-4 h-4" /> ربط حسابي ببوت تيليجرام
-                </button>
-              )}
-            </div>
-            {tgToken && (
-              <div className="w-full bg-sky-50 border border-sky-200 p-4 rounded-xl text-sm text-sky-900">
-                أرسل هذا الأمر إلى بوت الجمعية في تيليجرام لإكمال الربط: <code className="font-bold bg-white px-2 py-1 rounded">/start {tgToken}</code> <a href={`https://t.me/SabaScientificSocietyBot?start=${tgToken}`} target="_blank" rel="noopener noreferrer" className="inline-block mr-2 bg-sky-600 hover:bg-sky-700 text-white px-3 py-1 rounded-lg font-bold text-xs">فتح البوت في تيليجرام ↗</a>
-              </div>
-            )}
-          </div>
-
-          {isAdminUser && (
-            
-            <>
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6 mb-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div>
-                  <h3 className="text-lg font-extrabold text-slate-900">التحكم المطلق بالدورات المنشورة والتجريبية</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">تعديل بيانات أي دورة، إغلاقها، أو حذفها نهائياً بضغطة زر</p>
-                </div>
-                <span className="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">
-                  إجمالي الدورات: {courses.length}
-                </span>
-              </div>
-
-              {editingCourse && (
-                <form onSubmit={handleSaveEditedCourse} className="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-extrabold text-sm text-amber-900">تعديل الدورة: {editingCourse.title}</h4>
-                    <button type="button" onClick={() => setEditingCourse(null)} className="text-xs text-slate-500 hover:text-slate-800">إلغاء</button>
-                  </div>
-                  <div className="grid sm:grid-cols-3 gap-3">
-                    <input required value={editingCourse.title} onChange={(e) => setEditingCourse({ ...editingCourse, title: e.target.value })} placeholder="عنوان الدورة" className="border rounded-xl px-3 py-2 text-xs bg-white" />
-                    <input required value={editingCourse.instructor} onChange={(e) => setEditingCourse({ ...editingCourse, instructor: e.target.value })} placeholder="المدرب" className="border rounded-xl px-3 py-2 text-xs bg-white" />
-                    <input required value={editingCourse.location} onChange={(e) => setEditingCourse({ ...editingCourse, location: e.target.value })} placeholder="القاعة" className="border rounded-xl px-3 py-2 text-xs bg-white" />
-                  </div>
-                  <div className="grid sm:grid-cols-3 gap-3">
-                    <input type="number" min={1} value={editingCourse.max_seats} onChange={(e) => setEditingCourse({ ...editingCourse, max_seats: Number(e.target.value) })} placeholder="المقاعد" className="border rounded-xl px-3 py-2 text-xs bg-white" />
-                    <select value={editingCourse.status} onChange={(e) => setEditingCourse({ ...editingCourse, status: e.target.value as any })} className="border rounded-xl px-3 py-2 text-xs bg-white">
-                      <option value="open">مفتوحة للتسجيل</option>
-                      <option value="closed">مغلقة</option>
-                      <option value="completed">مكتملة</option>
-                    </select>
-                    <button type="submit" className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl py-2 px-4">حفظ التعديلات</button>
-                  </div>
-                  <textarea rows={2} value={editingCourse.description} onChange={(e) => setEditingCourse({ ...editingCourse, description: e.target.value })} placeholder="الوصف" className="w-full border rounded-xl px-3 py-2 text-xs bg-white" />
-                </form>
-              )}
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-right text-xs">
-                  <thead>
-                    <tr className="bg-slate-50 text-slate-600 border-b">
-                      <th className="py-3 px-3">عنوان الدورة</th>
-                      <th className="py-3 px-3">المدرب / القاعة</th>
-                      <th className="py-3 px-3">المقاعد</th>
-                      <th className="py-3 px-3">الحالة</th>
-                      <th className="py-3 px-3 text-left">إجراءات التحكم</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {courses.map((c) => (
-                      <tr key={c.id} className="hover:bg-slate-50/70">
-                        <td className="py-3 px-3 font-bold text-slate-900">{c.title}</td>
-                        <td className="py-3 px-3 text-slate-600">{c.instructor} - {c.location}</td>
-                        <td className="py-3 px-3">{c.approved_count} / {c.max_seats}</td>
-                        <td className="py-3 px-3">
-                          <span className={`px-2 py-0.5 rounded-full font-bold ${c.status === 'open' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'}`}>
-                            {c.status === 'open' ? 'مفتوحة' : c.status === 'closed' ? 'مغلقة' : 'مكتملة'}
-                          </span>
-                        </td>
-                        <td className="py-3 px-3 flex items-center justify-end gap-1.5">
-                          <button type="button" onClick={() => handleExportCourseExcel(c.id, c.title)} className="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold transition">Excel</button>
-                          <button type="button" onClick={() => handleExportCoursePDF(c.id)} className="px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-600 text-purple-700 hover:text-white font-bold transition">كشف PDF</button>
-                          <button type="button" onClick={() => setEditingCourse(c)} className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold">تعديل</button>
-                          <button type="button" onClick={() => handleToggleCourseStatus(c)} className="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">
-                            {c.status === 'open' ? 'إغلاق' : 'فتح'}
-                          </button>
-                          <button type="button" onClick={() => handleDeleteCourse(c.id, c.title)} className="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold transition">
-                            حذف نهائي
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {achievements.length > 0 && (
-                <div className="pt-4 border-t border-slate-100">
-                  <h4 className="text-sm font-extrabold text-slate-800 mb-3">إدارة سجل الإنجازات والأرشيف ({achievements.length})</h4>
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {achievements.map((ach: any) => (
-                      <div key={ach.id} className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
-                        <span className="font-bold text-slate-800 truncate">{ach.title}</span>
-                        <button type="button" onClick={() => handleDeleteAchievement(ach.id, ach.title)} className="shrink-0 px-2 py-1 rounded-lg bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold transition">
-                          حذف
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {adminUsers.length > 0 && (
-                <div className="pt-4 border-t border-slate-100">
-                  <h4 className="text-sm font-extrabold text-slate-800 mb-3">إدارة صلاحيات الأعضاء والمشرفين ({adminUsers.length})</h4>
-                  <div className="overflow-x-auto max-h-72">
-                    <table className="w-full text-right text-xs">
-                      <thead>
-                        <tr className="bg-slate-50 text-slate-600 border-b">
-                          <th className="py-2.5 px-3">الاسم</th>
-                          <th className="py-2.5 px-3">الرقم الجامعي / البريد</th>
-                          <th className="py-2.5 px-3">الصلاحية الحالية</th>
-                          <th className="py-2.5 px-3 text-left">تغيير الصلاحية</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {adminUsers.map((u) => (
-                          <tr key={u.id}>
-                            <td className="py-2.5 px-3 font-bold text-slate-900">{u.full_name}</td>
-                            <td className="py-2.5 px-3 text-slate-500">{u.university_id} - {u.email || 'بدون بريد'}</td>
-                            <td className="py-2.5 px-3 font-bold text-blue-700">{u.role}</td>
-                            <td className="py-2.5 px-3 text-left">
-                              <select
-                                value={u.role}
-                                onChange={(e) => handleUpdateUserRole(u, e.target.value)}
-                                className="border rounded-lg px-2.5 py-1 text-xs bg-white font-bold"
-                              >
-                                <option value="student">طالب (Student)</option>
-                                <option value="member">عضو جمعية (Member)</option>
-                                <option value="committee">مشرف لجنة (Committee)</option>
-                                <option value="admin">مدير إداري (Admin)</option>
-                              </select>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="grid lg:grid-cols-2 gap-8">
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                <h3 className="text-lg font-extrabold mb-4 flex items-center gap-2 text-blue-950">
-                  <PlusCircle className="w-5 h-5 text-blue-600" /> نشر دورة تدريبية جديدة (بنظام الموافقة المسبقة)
-                </h3>
-                <form onSubmit={handleCreateCourse} className="space-y-4">
-                  <input required placeholder="عنوان الدورة التدريبية" value={newCourse.title} onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })} className="w-full border rounded-xl px-4 py-2.5 text-sm" />
-                  <div className="grid grid-cols-2 gap-3">
-                    <input required placeholder="اسم المدرب" value={newCourse.instructor} onChange={(e) => setNewCourse({ ...newCourse, instructor: e.target.value })} className="border rounded-xl px-4 py-2.5 text-sm" />
-                    <input required placeholder="القاعة / المكان" value={newCourse.location} onChange={(e) => setNewCourse({ ...newCourse, location: e.target.value })} className="border rounded-xl px-4 py-2.5 text-sm" />
-                  </div>
-                  <div className="grid grid-cols-3 gap-3">
-                    <input type="datetime-local" value={newCourse.start_date} onChange={(e) => setNewCourse({ ...newCourse, start_date: e.target.value })} className="border rounded-xl px-3 py-2 text-xs" />
-                    <input type="datetime-local" value={newCourse.end_date} onChange={(e) => setNewCourse({ ...newCourse, end_date: e.target.value })} className="border rounded-xl px-3 py-2 text-xs" />
-                    <input type="number" placeholder="المقاعد" value={newCourse.max_seats} onChange={(e) => setNewCourse({ ...newCourse, max_seats: Number(e.target.value) })} className="border rounded-xl px-3 py-2 text-sm" />
-                  </div>
-                  <textarea required placeholder="وصف الدورة ومحاورها..." value={newCourse.description} onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })} className="w-full border rounded-xl px-4 py-2.5 text-sm" rows={3} />
-                  <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm">
-                    نشر الدورة الآن
-                  </button>
-                </form>
-              </div>
-
-              <div className="bg-white rounded-2xl border border-amber-200 p-6 shadow-sm">
-                <h3 className="text-lg font-extrabold mb-4 flex items-center gap-2 text-amber-900">
-                  <Trophy className="w-5 h-5 text-amber-500" /> توثيق إنجاز / دورة جديدة في الأرشيف
-                </h3>
-                <form onSubmit={handleCreateAchievement} className="space-y-4">
-                  <input
-                    required
-                    placeholder="عنوان الدورة أو الفعالية أو البطولة"
-                    value={newAchievement.title}
-                    onChange={(e) => setNewAchievement({ ...newAchievement, title: e.target.value })}
-                    className="w-full border rounded-xl px-4 py-2.5 text-sm"
-                  />
-                  <div className="grid grid-cols-2 gap-3">
-                    <select
-                      value={newAchievement.category}
-                      onChange={(e) => setNewAchievement({ ...newAchievement, category: e.target.value })}
-                      className="border rounded-xl px-3 py-2.5 text-sm bg-white"
-                    >
-                      <option value="courses">الدورات العلمية والتقوية</option>
-                      <option value="activities">الأنشطة الطلابية والمبادرات</option>
-                      <option value="sports">البطولات والأنشطة الرياضية</option>
-                    </select>
-                    <select
-                      value={newAchievement.year}
-                      onChange={(e) => setNewAchievement({ ...newAchievement, year: e.target.value })}
-                      className="border rounded-xl px-3 py-2.5 text-sm bg-white"
-                    >
-                      <option value="2026">عام 2026</option>
-                      <option value="2025">عام 2025</option>
-                      <option value="2024">عام 2024</option>
-                      <option value="2027">عام 2027</option>
-                    </select>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <input
-                      required
-                      placeholder="القسم / الفئة المستهدفة"
-                      value={newAchievement.target_audience}
-                      onChange={(e) => setNewAchievement({ ...newAchievement, target_audience: e.target.value })}
-                      className="border rounded-xl px-4 py-2.5 text-sm"
-                    />
-                    <input
-                      placeholder="المدرب أو النتيجة (مثال: المركز الأول)"
-                      value={newAchievement.trainer_or_badge}
-                      onChange={(e) => setNewAchievement({ ...newAchievement, trainer_or_badge: e.target.value })}
-                      className="border rounded-xl px-4 py-2.5 text-sm"
-                    />
-                  </div>
-                  <textarea
-                    required
-                    placeholder="شرح مختصر لمحاور الدورة أو تفاصيل الإنجاز..."
-                    value={newAchievement.description}
-                    onChange={(e) => setNewAchievement({ ...newAchievement, description: e.target.value })}
-                    className="w-full border rounded-xl px-4 py-2.5 text-sm"
-                    rows={3}
-                  />
-                  <button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 px-6 py-2.5 rounded-xl font-extrabold text-sm">
-                    حفظ ونشر في سجل الإنجازات
-                  </button>
-                </form>
-              </div>
-            </div>
-            </>
-          )}
-
-          {/* كشوفات الطلاب وإدارة الطلبات */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 overflow-x-auto space-y-5">
-            <div className="flex flex-wrap justify-between items-center gap-4">
-              <div>
-                <h3 className="text-lg font-extrabold text-slate-900">
-                  {isAdminUser ? 'كشوفات المسجلين ومراجعة الطلبات وإصدار الشهادات' : 'دوراتي المسجلة'}
-                </h3>
-                {isAdminUser && (
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    المسار الرسمي: اعتماد الطلب ← إتمام الدورة ← إصدار وإرسال الشهادة PDF إلى بريد الطالب
-                  </p>
-                )}
-              </div>
-
-              {isAdminUser && (
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <select
-                    value={selectedCourseReportFilter}
-                    onChange={(e) => setSelectedCourseReportFilter(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3.5 py-2 text-xs font-bold bg-slate-50"
-                  >
-                    <option value="all">جميع الدورات ({enrollments.length})</option>
-                    {courses.map((c) => (
-                      <option key={c.id} value={String(c.id)}>
-                        {c.title}
-                      </option>
-                    ))}
-                  </select>
-
-                  <button
-                    onClick={handleCopyWhatsAppNumbers}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm"
-                  >
-                    <Phone className="w-3.5 h-3.5" /> نسخ أرقام الواتساب
-                  </button>
-
-                  <button
-                    onClick={handleExportCSV}
-                    className="bg-slate-900 hover:bg-slate-800 text-amber-400 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm"
-                  >
-                    <FileSpreadsheet className="w-3.5 h-3.5" /> تصدير كشف Excel
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <table className="w-full text-sm text-right border-collapse">
-              <thead className="bg-slate-100 text-slate-700 border-b">
-                <tr>
-                  <th className="p-3">الدورة</th>
-                  {isAdminUser && <th className="p-3">الاسم الرباعي</th>}
-                  {isAdminUser && <th className="p-3">الرقم الجامعي</th>}
-                  {isAdminUser && <th className="p-3">التخصص</th>}
-                  {isAdminUser && <th className="p-3">المستوى</th>}
-                  {isAdminUser && <th className="p-3">رقم الواتساب</th>}
-                  <th className="p-3">الحالة</th>
-                  <th className="p-3">الشهادة</th>
-                  <th className="p-3">الإجراءات</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y">
-                {filteredAdminEnrollments.map((enr) => (
-                  <tr key={enr.id} className="hover:bg-slate-50/80">
-                    <td className="p-3 font-bold text-slate-900">{enr.course_title}</td>
-                    {isAdminUser && <td className="p-3 font-semibold">{enr.student_name}</td>}
-                    {isAdminUser && <td className="p-3 font-mono text-xs">{enr.student_university_id}</td>}
-                    {isAdminUser && <td className="p-3 text-xs">{enr.student_department || '—'}</td>}
-                    {isAdminUser && <td className="p-3 text-xs font-bold">{enr.student_level ? `المستوى ${enr.student_level}` : '—'}</td>}
-                    {isAdminUser && (
-                      <td className="p-3 font-mono text-xs text-emerald-700 font-bold" dir="ltr">
-                        {enr.student_phone || '—'}
-                      </td>
-                    )}
-                    <td className="p-3">
-                      <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                        enr.status === 'approved' ? 'bg-emerald-100 text-emerald-700' :
-                        enr.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
-                      }`}>
-                        {enr.status === 'approved' ? (enr.attended ? 'أتمّ الدورة' : 'مقبول') : enr.status === 'rejected' ? 'مرفوض' : 'قيد المراجعة'}
-                      </span>
-                    </td>
-                    <td className="p-3 font-mono text-xs">{enr.certificate_serial || '—'}</td>
-                    <td className="p-3">
-                      <div className="flex flex-wrap gap-2">
-                        {isAdminUser && enr.status === 'pending' && (
-                          <>
-                            <button onClick={() => handleReviewEnrollment(enr.id, 'approved')} className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
-                              <CheckCircle2 className="w-3.5 h-3.5" /> اعتماد
-                            </button>
-                            <button onClick={() => handleReviewEnrollment(enr.id, 'rejected')} className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
-                              <XCircle className="w-3.5 h-3.5" /> رفض
-                            </button>
-                          </>
-                        )}
-                        {isAdminUser && enr.status === 'approved' && !enr.attended && (
-                          <button onClick={() => handleMarkCompleted(enr.id)} className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1 rounded-lg text-xs">
-                            ✓ اعتماد الإتمام
-                          </button>
-                        )}
-                        {isAdminUser && enr.status === 'approved' && enr.attended && !enr.certificate_serial && (
-                          <button onClick={() => handleIssueCertificate(enr.id)} className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-1 rounded-lg text-xs flex items-center gap-1">
-                            <Award className="w-3.5 h-3.5" /> إصدار وإرسال PDF
-                          </button>
-                        )}
-                        {enr.certificate_pdf && (
-                          <a
-                            href={enr.certificate_pdf.startsWith('http') ? enr.certificate_pdf : `${(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api').replace('/api', '')}${enr.certificate_pdf}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="bg-slate-800 hover:bg-slate-900 text-amber-400 font-bold px-3 py-1 rounded-lg text-xs inline-flex items-center gap-1"
-                          >
-                            <Download className="w-3.5 h-3.5" /> تحميل PDF
-                          </a>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
-      {/* ==================== OFFICIAL COURSE REGISTRATION MODAL ==================== */}
-      {enrollModalCourse && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
-            <button
-              onClick={() => setEnrollModalCourse(null)}
-              className="absolute top-5 left-5 text-slate-400 hover:text-slate-700"
-            >
-              <XCircle className="w-6 h-6" />
-            </button>
-
-            <div className="mb-5 border-b border-slate-100 pb-4">
-              <span className="inline-block bg-blue-50 text-blue-700 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
-                استمارة قيد رسمية • الجمعية العلمية
-              </span>
-              <h3 className="text-xl font-black text-slate-900">{enrollModalCourse.title}</h3>
-              <p className="text-xs text-slate-500 mt-1">
-                يرجى تعبئة بياناتك بدقة لاعتماد طلبك وإضافتك في كشوفات الدورة ومجموعة الواتساب الرسمية
-              </p>
-            </div>
-
-            {enrollFormError && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-bold text-center">
-                {enrollFormError}
-              </div>
-            )}
-
-            <form onSubmit={handleOfficialCourseSubmit} className="space-y-3.5">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">الاسم الرباعي الكامل (كما سيظهر في الشهادة) *</label>
-                <input
-                  required
-                  placeholder="مثال: قصي يحيى علي العصيمي"
-                  value={enrollForm.full_name}
-                  onChange={(e) => setEnrollForm({ ...enrollForm, full_name: e.target.value })}
-                  className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">الرقم الجامعي *</label>
-                  <input
-                    required
-                    disabled={Boolean(user)}
-                    placeholder="مثال: 202410150"
-                    value={enrollForm.university_id}
-                    onChange={(e) => setEnrollForm({ ...enrollForm, university_id: e.target.value })}
-                    className="w-full border border-slate-300 disabled:bg-slate-100 rounded-xl px-4 py-2.5 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">رقم الواتساب (لإضافتك للمجموعة) *</label>
-                  <input
-                    required
-                    type="tel"
-                    placeholder="77xxxxxxx"
-                    value={enrollForm.phone}
-                    onChange={(e) => setEnrollForm({ ...enrollForm, phone: e.target.value })}
-                    className="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">التخصص / القسم الأكاديمي *</label>
-                  <select
-                    value={enrollForm.department}
-                    onChange={(e) => setEnrollForm({ ...enrollForm, department: e.target.value })}
-                    className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"
-                  >
-                    <option value="cyber">الأمن السيبراني</option>
-                    <option value="ai">الذكاء الاصطناعي</option>
-                    <option value="cs">علوم الحاسوب</option>
-                    <option value="it">تقنية المعلومات</option>
-                    <option value="is">نظم المعلومات</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">المستوى الدراسي *</label>
-                  <select
-                    value={enrollForm.academic_level}
-                    onChange={(e) => setEnrollForm({ ...enrollForm, academic_level: Number(e.target.value) })}
-                    className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"
-                  >
-                    <option value={1}>المستوى الأول</option>
-                    <option value={2}>المستوى الثاني</option>
-                    <option value={3}>المستوى الثالث</option>
-                    <option value={4}>المستوى الرابع</option>
-                  </select>
-                </div>
-              </div>
-
-              {!user && (
-                <div className="grid grid-cols-2 gap-3 pt-1">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني (لاستلام الشهادة) *</label>
-                    <input
-                      required
-                      type="email"
-                      placeholder="name@gmail.com"
-                      value={enrollForm.email}
-                      onChange={(e) => setEnrollForm({ ...enrollForm, email: e.target.value })}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">كلمة مرور لمتابعة طلبك *</label>
-                    <input
-                      required
-                      type="password"
-                      minLength={6}
-                      placeholder="6 أحرف على الأقل"
-                      value={enrollForm.password}
-                      onChange={(e) => setEnrollForm({ ...enrollForm, password: e.target.value })}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
-                    />
-                  </div>
-                </div>
-              )}
-
-              <div className="pt-3">
-                <button
-                  type="submit"
-                  disabled={enrollSubmitting}
-                  className="w-full bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 text-white py-3 rounded-xl font-extrabold text-sm transition shadow-lg shadow-blue-700/20"
-                >
-                  {enrollSubmitting ? 'جاري إرسال الاستمارة...' : 'إرسال استمارة التسجيل للمراجعة والاعتماد'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* ==================== AUTH MODAL ==================== */}
-      {authOpen && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-slate-100 relative my-8">
-            <button
-              onClick={() => {
-                resetAuthModalState(false);
-                setAuthOpen(false);
-              }}
-              className="absolute top-5 left-5 text-slate-400 hover:text-slate-700 transition"
-            >
-              <XCircle className="w-6 h-6" />
-            </button>
-
-            <div className="text-center mb-5">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 mb-3">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                {googlePendingProfile
-                  ? 'إكمال ملفك الجامعي'
-                  : otpStep
-                  ? 'تأكيد البريد الإلكتروني'
-                  : isRegisterMode
-                  ? 'إنشاء حساب جامعي جديد'
-                  : 'بوابة الدخول الموحدة'}
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                الجمعية العلمية - كلية تكنولوجيا المعلومات وعلوم الحاسوب
-              </p>
-            </div>
-
-            {!googlePendingProfile && !otpStep && (
-              <div className="grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-5 text-xs font-bold">
-                <button
-                  type="button"
-                  onClick={() => resetAuthModalState(false)}
-                  className={`py-2.5 rounded-xl transition ${
-                    !isRegisterMode ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  تسجيل الدخول (Sign In)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => resetAuthModalState(true)}
-                  className={`py-2.5 rounded-xl transition ${
-                    isRegisterMode ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  حساب جديد (Sign Up)
-                </button>
-              </div>
-            )}
-
-            {authError && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-100 text-red-700 rounded-xl text-xs font-medium text-center">
-                {authError}
-              </div>
-            )}
-            {authSuccessMsg && (
-              <div className="mb-4 p-3 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-xl text-xs font-medium text-center">
-                {authSuccessMsg}
-              </div>
-            )}
-
-            {googlePendingProfile ? (
-              <form onSubmit={handleGoogleProfileComplete} className="space-y-3.5">
-                <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700">
-                  Google: <strong className="text-blue-800">{googlePendingProfile.email}</strong>
-                </div>
-                <input
-                  required
-                  placeholder="الرقم الجامعي (202410150)"
-                  value={authForm.university_id}
-                  onChange={(e) => setAuthForm({ ...authForm, university_id: e.target.value })}
-                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
-                />
-                <input
-                  required
-                  placeholder="رقم الواتساب / الهاتف"
-                  value={authForm.phone}
-                  onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })}
-                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
-                />
-                <div className="grid grid-cols-2 gap-3">
-                  <select
-                    value={authForm.department}
-                    onChange={(e) => setAuthForm({ ...authForm, department: e.target.value })}
-                    className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
-                  >
-                    <option value="cyber">الأمن السيبراني</option>
-                    <option value="ai">الذكاء الاصطناعي</option>
-                    <option value="cs">علوم الحاسوب</option>
-                    <option value="it">تقنية المعلومات</option>
-                    <option value="is">نظم المعلومات</option>
-                  </select>
-                  <select
-                    value={authForm.academic_level}
-                    onChange={(e) => setAuthForm({ ...authForm, academic_level: Number(e.target.value) })}
-                    className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
-                  >
-                    <option value={1}>المستوى الأول</option>
-                    <option value={2}>المستوى الثاني</option>
-                    <option value={3}>المستوى الثالث</option>
-                    <option value={4}>المستوى الرابع</option>
-                  </select>
-                </div>
-                <button
-                  type="submit"
-                  disabled={authLoading}
-                  className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-blue-600/20"
-                >
-                  {authLoading ? '...' : 'إكمال التسجيل والدخول'}
-                </button>
-              </form>
-            ) : (
-              <form onSubmit={handleAuthSubmit} className="space-y-3.5">
-                {otpStep ? (
-                  <>
-                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 text-center leading-relaxed">
-                      أدخل رمز التحقق (6 أرقام) المرسل إلى:
-                      <div className="font-bold text-slate-900 mt-1" dir="ltr">{authForm.email}</div>
-                    </div>
-                    <input
-                      required
-                      maxLength={6}
-                      inputMode="numeric"
-                      pattern="[0-9]{6}"
-                      placeholder="000000"
-                      value={otpCode}
-                      onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                      className="w-full border-2 border-blue-200 focus:border-blue-600 rounded-2xl px-4 py-3.5 text-center text-2xl font-extrabold tracking-[0.45em] focus:outline-none"
-                      dir="ltr"
-                    />
-                    <button
-                      type="submit"
-                      disabled={authLoading || otpCode.length !== 6}
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-emerald-600/20"
-                    >
-                      {authLoading ? '...' : 'تأكيد الرمز وإنشاء الحساب'}
-                    </button>
-                    <div className="flex items-center justify-between text-xs pt-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOtpStep(false);
-                          setOtpCode('');
-                          setAuthSuccessMsg('');
-                        }}
-                        className="text-slate-500 hover:text-slate-800 underline"
-                      >
-                        تعديل البيانات
-                      </button>
-                      <button
-                        type="button"
-                        disabled={authLoading}
-                        onClick={async () => {
-                          setAuthError('');
-                          setAuthLoading(true);
-                          try {
-                            const res = await api.post('/auth/send-otp/', authForm);
-                            setAuthSuccessMsg(res.data.detail || 'OTP sent.');
-                          } catch (err: any) {
-                            setAuthError(err.response?.data?.detail || 'Error resending OTP.');
-                          } finally {
-                            setAuthLoading(false);
-                          }
-                        }}
-                        className="text-blue-600 font-bold hover:underline"
-                      >
-                        إعادة إرسال الرمز
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <input
-                      required
-                      placeholder="الرقم الجامعي (202410150)"
-                      value={authForm.university_id}
-                      onChange={(e) => setAuthForm({ ...authForm, university_id: e.target.value })}
-                      className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
-                    />
-                    {isRegisterMode && (
-                      <>
-                        <input
-                          required
-                          placeholder="الاسم الرباعي الكامل"
-                          value={authForm.full_name}
-                          onChange={(e) => setAuthForm({ ...authForm, full_name: e.target.value })}
-                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
-                        />
-                        <input
-                          required
-                          type="email"
-                          placeholder="البريد الإلكتروني"
-                          value={authForm.email}
-                          onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
-                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
-                        />
-                        <input
-                          required
-                          placeholder="رقم الواتساب / الهاتف"
-                          value={authForm.phone}
-                          onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })}
-                          className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
-                        />
-                        <div className="grid grid-cols-2 gap-3">
-                          <select
-                            value={authForm.department}
-                            onChange={(e) => setAuthForm({ ...authForm, department: e.target.value })}
-                            className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
-                          >
-                            <option value="cyber">الأمن السيبراني</option>
-                            <option value="ai">الذكاء الاصطناعي</option>
-                            <option value="cs">علوم الحاسوب</option>
-                            <option value="it">تقنية المعلومات</option>
-                            <option value="is">نظم المعلومات</option>
-                          </select>
-                          <select
-                            value={authForm.academic_level}
-                            onChange={(e) => setAuthForm({ ...authForm, academic_level: Number(e.target.value) })}
-                            className="border border-slate-200 rounded-xl px-3 py-3 text-sm bg-white"
-                          >
-                            <option value={1}>المستوى الأول</option>
-                            <option value={2}>المستوى الثاني</option>
-                            <option value={3}>المستوى الثالث</option>
-                            <option value={4}>المستوى الرابع</option>
-                          </select>
-                        </div>
-                      </>
-                    )}
-                    <input
-                      required
-                      type="password"
-                      placeholder="كلمة المرور (6 أحرف فأكثر)"
-                      value={authForm.password}
-                      onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
-                      className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500"
-                    />
-                    <button
-                      type="submit"
-                      disabled={authLoading}
-                      className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition shadow-lg shadow-blue-600/20"
-                    >
-                      {authLoading
-                        ? '...'
-                        : isRegisterMode
-                        ? 'إرسال رمز التحقق إلى البريد'
-                        : 'تسجيل الدخول'}
-                    </button>
-                  </>
-                )}
-              </form>
-            )}
-
-            {!googlePendingProfile && !otpStep && (
-              <>
-                <div className="relative my-5">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-slate-200" />
-                  </div>
-                  <div className="relative flex justify-center text-xs">
-                    <span className="bg-white px-3 text-slate-400 font-medium">أو المتابعة عبر</span>
-                  </div>
-                </div>
-                <div className="flex justify-center">
-                  <div id="google-signin-btn" className="min-h-[42px]" />
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Footer */}
-      <footer className="bg-[#040914] text-slate-400 border-t border-white/10 pt-14 pb-8 px-4 mt-20">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10 text-sm">
-          <div className="space-y-3">
-            <h4 className="text-white font-black text-lg">الجمعية العلمية — كلية تكنولوجيا المعلومات</h4>
-            <p className="text-xs leading-relaxed text-slate-400">
-              الكيان الطلابي الأكاديمي الرسمي لطلاب كلية تكنولوجيا المعلومات وعلوم الحاسوب بجامعة إقليم سبأ. نسعى لصناعة بيئة تقنية محفزة للإبداع والتميز.
-            </p>
-          </div>
-          <div>
-            <h4 className="text-white font-bold mb-3">روابط سريعة</h4>
-            <ul className="space-y-2 text-xs">
-              <li><button onClick={() => setActiveTab('home')} className="hover:text-amber-400 transition">الرئيسية والهوية المؤسسية</button></li>
-              <li><button onClick={() => setActiveTab('achievements')} className="hover:text-amber-400 transition">سجل الإنجازات الموثق (2024–2026)</button></li>
-              <li><button onClick={() => setActiveTab('courses')} className="hover:text-amber-400 transition">الدورات التدريبية المتاحة</button></li>
-              <li><button onClick={() => setActiveTab('verify')} className="hover:text-amber-400 transition">التحقق من الشهادات الإلكترونية</button></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-white font-bold mb-3">التواصل والاعتماد</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              مقر الكلية — جامعة إقليم سبأ، مأرب<br />
-              جميع الشهادات الصادرة عبر المنصة محمية برمز تحقق رقمي QR ورقم تسلسلي فريد.
-            </p>
-          </div>
-        </div>
-        <div className="text-center text-xs pt-6 text-slate-500">
-          © {new Date().getFullYear()} الجمعية العلمية — كلية تكنولوجيا المعلومات وعلوم الحاسوب، جامعة إقليم سبأ. جميع الحقوق محفوظة.
-        </div>
-      </footer>
-    </div>
-  );
-}
-
-export default App<section className="max-w-7xl mx-auto px-4 py-12">
-            <InstitutionalIdentity />
-          </section>
+export default App;
 
           <section className="max-w-7xl mx-auto px-4 -mt-12 relative z-20">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
