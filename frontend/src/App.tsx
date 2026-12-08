@@ -618,6 +618,123 @@ export function App() {
     }
   };
 
+  const handlePrintStudentPortfolio = async () => {
+    try {
+      const res = await api.get('/enrollments/my_portfolio/');
+      const st = res.data?.student || user;
+      const stats = res.data?.stats || { total_enrollments: 0, completed_courses: 0, issued_certificates: 0 };
+      const records = res.data?.records || [];
+
+      const win = window.open('', '_blank', 'width=1000,height=800');
+      if (!win) {
+        alert('???? ?????? ???????? ???????? ???? ????? ?????????.');
+        return;
+      }
+      const origin = window.location.origin;
+      const rowsHtml = records.length === 0
+        ? '<tr><td colspan="6" style="padding:16px;color:#64748b;">?? ???? ????? ????? ?? ????? ??? ????.</td></tr>'
+        : records.map((r: any, idx: number) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td style="text-align:right;font-weight:bold;padding-right:10px;">${r.course_title}</td>
+            <td>${r.instructor}</td>
+            <td>${r.start_date}</td>
+            <td>${r.attended ? '????? ??????' : r.status_display}</td>
+            <td style="font-family:monospace;font-weight:bold;color:#1e3a8a;">${r.certificate_serial || '?'}</td>
+          </tr>
+        `).join('');
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>????? ????????? ???????? - ${st?.full_name || ''}</title>
+          <style>
+            @page { size: A4 portrait; margin: 14mm; }
+            body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #0f172a; background: #fff; padding: 12px; }
+            .banner {
+              display: flex; align-items: center; justify-content: space-between;
+              background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+              color: #fff; padding: 16px 20px; border-radius: 14px;
+              border-bottom: 4px solid #f59e0b; margin-bottom: 16px;
+            }
+            .logo { background: #fff; padding: 6px; border-radius: 10px; width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; }
+            .logo img { width: 60px; height: 60px; object-fit: contain; }
+            .center { text-align: center; flex: 1; padding: 0 12px; }
+            .center .top { font-size: 11px; color: #fbbf24; font-weight: bold; }
+            .center h1 { margin: 4px 0; font-size: 17px; }
+            .center h2 { margin: 0; font-size: 13px; color: #bfdbfe; }
+            .title-bar { text-align: center; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-weight: 800; font-size: 15px; padding: 8px; border-radius: 10px; margin-bottom: 14px; }
+            .student-card { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: 13px; }
+            .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; text-align: center; }
+            .stat-box { background: #0f172a; color: #fff; border-radius: 10px; padding: 10px; }
+            .stat-box .num { font-size: 20px; font-weight: 800; color: #fbbf24; }
+            .stat-box .lbl { font-size: 11.5px; color: #cbd5e1; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th, td { border: 1px solid #94a3b8; padding: 8px 6px; text-align: center; }
+            th { background: #1e3a8a; color: #fff; }
+            tr:nth-child(even) { background: #f8fafc; }
+            .footer { margin-top: 28px; padding-top: 14px; border-top: 2px dashed #cbd5e1; display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; }
+            .print-btn { display: block; margin: 0 auto 14px; padding: 9px 22px; background: #1e3a8a; color: #fff; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+            @media print { .print-btn { display: none; } body { padding: 0; } }
+          </style>
+        </head>
+        <body>
+          <button class="print-btn" onclick="window.print()">????? ????? ????????? / ??? PDF</button>
+          <div class="banner">
+            <div class="logo"><img src="${origin}/images/university_logo.jpg" alt="????? ????? ???" /></div>
+            <div class="center">
+              <div class="top">????????? ??????? ? ????? ??????? ?????? ?????? ??????</div>
+              <h1>????? ????? ??? ? ???? ????????? ????????? ????? ???????</h1>
+              <h2>??????? ??????? ? ????? ????????? ???????? ???????</h2>
+            </div>
+            <div class="logo"><img src="${origin}/images/society_logo.png" alt="??????? ???????" /></div>
+          </div>
+
+          <div class="title-bar">????? ???? ??????? ?????? ?? ??????? ????????? ???????? ???????</div>
+
+          <div class="student-card">
+            <div><strong>??? ??????:</strong> ${st?.full_name || ''}</div>
+            <div><strong>????? ???????:</strong> ${st?.university_id || ''}</div>
+            <div><strong>?????? / ?????:</strong> ${st?.department || ''}</div>
+            <div><strong>??????? ???????:</strong> ??????? ${st?.academic_level || ''}</div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box"><div class="num">${stats.total_enrollments}</div><div class="lbl">?????? ??????? ???????</div></div>
+            <div class="stat-box"><div class="num">${stats.completed_courses}</div><div class="lbl">??????? ???????? ?????</div></div>
+            <div class="stat-box"><div class="num">${stats.issued_certificates}</div><div class="lbl">???????? ???????? ???????</div></div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>?</th>
+                <th>????? ?????? / ???????? ????????</th>
+                <th>?????? / ???????</th>
+                <th>????? ????????</th>
+                <th>??????</th>
+                <th>????? ???????? ???????</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <div class="footer">
+            <div>????? ???????: ${new Date().toISOString().slice(0, 10)}</div>
+            <div>?????? ??????? ?????? ????????: ?. ??? ???????</div>
+          </div>
+          <script>window.onload = function() { setTimeout(function(){ window.print(); }, 400); };</script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    } catch (err: any) {
+      alert(`???? ????? ????? ?????????: ${err?.response?.data?.detail || err?.message}`);
+    }
+  };
+
   const handleExportCoursePDF = async (courseId: number) => {
     try {
       const res = await api.get(`/courses/${courseId}/export_roster/`);
